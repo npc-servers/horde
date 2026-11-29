@@ -20,6 +20,7 @@ include("sh_misc.lua")
 include("sh_objective.lua")
 include("sh_spells.lua")
 
+include("cl_client_settings.lua") -- THIS MUST LOAD BEFORE ANYTHING REQUIRING CLIENT SETTINGS!
 include("cl_economy.lua")
 include("cl_achievement.lua")
 include("cl_hitnumbers.lua")

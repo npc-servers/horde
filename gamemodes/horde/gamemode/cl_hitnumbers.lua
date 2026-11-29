@@ -98,11 +98,11 @@ net.Receive( "Horde_HitnumbersSpawn", function()
     local isDead = net.ReadBool()
     local isHeadshot = net.ReadBool()
 
-    if GetConVar( "horde_enable_damage_sounds" ):GetBool() then
+    if HORDE.HitSoundsEnabled then
         queueHitSound( isDead, isHeadshot )
     end
 
-    if not GetConVar( "horde_enable_damage_numbers" ):GetBool() then return end
+    if not HORDE.HitNumbersEnabled then return end
 
     if dmg < 1 then
         dmg = math.Round( dmg, 3 )
@@ -134,10 +134,7 @@ net.Receive( "Horde_HitnumbersDebuffSpawn", function()
 end )
 
 hook.Add( "HUDPaint", "Horde_DrawIndicators2D", function()
-    local damageNumEnabled = GetConVar( "horde_enable_damage_numbers" ):GetBool()
-    local debuffTextEnabled = GetConVar( "horde_enable_debuff_text" ):GetBool()
-
-    if not damageNumEnabled and not debuffTextEnabled then return end
+    if not HORDE.HitSoundsEnabled and not HORDE.DebuffTextEnabled then return end
     if #indicators == 0 then return end
 
     local ind
@@ -152,7 +149,7 @@ hook.Add( "HUDPaint", "Horde_DrawIndicators2D", function()
         cam.End3D()
 
         cam.Start2D()
-            if damageNumEnabled and ind.type == 0 then
+            if HORDE.HitSoundsEnabled and ind.type == 0 then
                 surface.SetFont( "Horde_DamageNum_Shadow" )
                 local width = surface.GetTextSize( ind.text )
                 surface.SetTextColor( 0, 0, 0, 255 * ind.life )
@@ -168,7 +165,7 @@ hook.Add( "HUDPaint", "Horde_DrawIndicators2D", function()
                 surface.SetMaterial( ind.icon )
                 surface.SetDrawColor( ind.col.r, ind.col.g, ind.col.b, ind.life / ind.ttl * 255 )
                 surface.DrawTexturedRect( x - ( width / 2 ) + surface.GetTextSize( ind.text ) + 5, y + ScreenScale( 1 ), ScreenScale( 6 ), ScreenScale( 6 ) )
-            elseif debuffTextEnabled then
+            elseif HORDE.DebuffTextEnabled then
                 surface.SetFont( "Horde_Debuff_Shadow" )
                 local width = surface.GetTextSize( ind.text )
                 surface.SetTextColor( 0, 0, 0, 255 * ind.life )
