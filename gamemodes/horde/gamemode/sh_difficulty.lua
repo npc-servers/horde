@@ -123,12 +123,12 @@ HORDE.Difficulty = {
         xpMultiEnd = 9,
     },
     [6] = {
-        name = "HARDCORE-CASUAL", -- Casual difficulty but with much higher enemy damage and spawn numbers.
+        name = "DEADLY CASUAL", -- Casual difficulty but with much higher enemy damage and spawn numbers.
         damageMultiplier = 3.8,
         enemyCountMultiplier = 1.6,
         rewardMultiplier = 0.4,
         healthMultiplier = 1.4,
-        startMoneyMultiplier = 1.2,
+        startMoneyMultiplier = 1.1,
         spawnRadiusMultiplier = 0.8,
         maxEnemiesAliveScaleFactor = 5,
         poisonHeadcrabDamage = 75,
