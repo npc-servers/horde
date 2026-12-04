@@ -59,7 +59,7 @@
 		7
 		{
 			"name"		"horde_difficulty"
-			"text"		"Difficulty (1=CASUAL, 2=NORMAL, 3=MEDIUM, 4=HARD, 5=VETERAN, 6=HARDCORE-CASUAL, 7=ELITE-RUSH, 8=BOSS-RUSH, 9=APRIL-FOOLS)"
+			"text"		"Difficulty (1=CASUAL, 2=NORMAL, 3=MEDIUM, 4=HARD, 5=VETERAN, 6=DEADLY CASUAL, 7=ELITE-RUSH, 8=BOSS-RUSH, 9=APRIL-FOOLS)"
 			"type"		"Numeric"
 			"default"	"3"
 			"singleplayer" ""
