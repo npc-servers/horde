@@ -535,7 +535,7 @@ function HORDE:GetDefaultEnemiesData ()
         HORDE:CreateEnemy("Armed H.E.V. Zombie",        "npc_vj_ezt_hevbie",            0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Manhackbie",                 "npc_vj_ezt_manhackbie",        0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Subordinate",                "npc_vj_horde_subordinate",     0.10, 10, false, 1, 1, 1, 1)
-    elseif GetConVar( "horde_difficulty" ):GetInt() == 8 then -- APRIL-FOOLS
+    elseif GetConVar( "horde_difficulty" ):GetInt() == 9 then -- APRIL-FOOLS
         -- Wave 1
         HORDE:CreateEnemy("Citizen",    "npc_vj_april_horde_citizen",      1.00, 1, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Refugee",    "npc_vj_april_horde_refugee",      0.50, 1, false, 1, 1, 1, 1)
