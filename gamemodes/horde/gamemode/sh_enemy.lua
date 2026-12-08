@@ -524,7 +524,7 @@ function HORDE:GetDefaultEnemiesData ()
         HORDE:CreateEnemy("Armed H.E.V. Zombie",        "npc_vj_ezt_hevbie",            0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Manhackbie",                 "npc_vj_ezt_manhackbie",        0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Subordinate",                "npc_vj_horde_subordinate",     0.10, 10, false, 1, 1, 1, 1)
-        elseif GetConVar( "horde_difficulty" ):GetInt() == 6 then -- ELITE-RUSH
+    elseif GetConVar( "horde_difficulty" ):GetInt() == 6 then -- ELITE-RUSH
         -- Wave 1
         HORDE:CreateEnemy("Exploder",   "npc_vj_horde_exploder",    1.00, 1, true, 1, 1, 1.5, 1)
         HORDE:CreateEnemy("Vomitter",   "npc_vj_horde_vomitter",    0.15, 1, true, 1, 1, 1.5, 1)
