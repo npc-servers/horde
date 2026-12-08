@@ -191,8 +191,8 @@ HORDE.Difficulty = {
         additionalPack = 6,
         additionalAmmoBoxes = 12,
         hemorrhagePercentage = 0.5,
-        xpMultiStart = 5,
-        xpMultiEnd = 9,
+        xpMultiStart = 3,
+        xpMultiEnd = 5,
     },
     [9] = {
         name = "APRIL-FOOLS", -- 2026 April Fools event, 1.5x extra enemies, Veteran difficulty.
