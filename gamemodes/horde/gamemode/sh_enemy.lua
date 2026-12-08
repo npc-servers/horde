@@ -220,7 +220,7 @@ function HORDE:GetDefaultEnemiesData ()
     HORDE:CreateEnemy("Plague Platoon","npc_vj_horde_plague_platoon", 1, 10, true, 1, 1, 10, 1, nil, nil, nil,
     {is_boss = true, end_wave = true, unlimited_enemies_spawn = true, enemies_spawn_threshold = 1.0, music = "#horde/music/plague_platoon.mp3", music_duration = 152}, "none")
 
-    if GetConVar( "horde_difficulty" ):GetInt() == 8 then -- BOSS-RUSH
+    if GetConVar( "horde_difficulty" ):GetInt() == 7 then -- BOSS-RUSH
         -- Wave 1
         HORDE:CreateEnemy("Mutated Hulk", "npc_vj_mutated_hulk", 1, 1, true, 1, 1, 10, 1, nil, nil, nil,
         {is_boss = true, end_wave = true, unlimited_enemies_spawn = true, enemies_spawn_threshold = 1.0, music = "#horde/music/mutated_hulk.mp3", music_duration = 168}, nil, nil, nil, nil, {gadget = "gadget_unstable_injection", drop_rate = 0.75})
@@ -433,7 +433,7 @@ function HORDE:GetDefaultEnemiesData ()
         HORDE:CreateEnemy("Armed H.E.V. Zombie",        "npc_vj_ezt_hevbie",            0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Manhackbie",                 "npc_vj_ezt_manhackbie",        0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Subordinate",                "npc_vj_horde_subordinate",     0.10, 10, false, 1, 1, 1, 1)
-    elseif GetConVar( "horde_difficulty" ):GetInt() == 6 then -- DEADLY CASUAL       
+    elseif GetConVar( "horde_difficulty" ):GetInt() == 8 then -- DEADLY CASUAL       
         -- Wave 1
         HORDE:CreateEnemy("Walker",         "npc_vj_horde_walker",          1.00, 1, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Sprinter",       "npc_vj_horde_sprinter",        0.80, 1, false, 1, 1, 1, 1)
@@ -524,7 +524,7 @@ function HORDE:GetDefaultEnemiesData ()
         HORDE:CreateEnemy("Armed H.E.V. Zombie",        "npc_vj_ezt_hevbie",            0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Manhackbie",                 "npc_vj_ezt_manhackbie",        0.10, 10, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Subordinate",                "npc_vj_horde_subordinate",     0.10, 10, false, 1, 1, 1, 1)
-        elseif GetConVar( "horde_difficulty" ):GetInt() == 7 then -- ELITE-RUSH
+        elseif GetConVar( "horde_difficulty" ):GetInt() == 6 then -- ELITE-RUSH
         -- Wave 1
         HORDE:CreateEnemy("Exploder",   "npc_vj_horde_exploder",    1.00, 1, true, 1, 1, 1.5, 1)
         HORDE:CreateEnemy("Vomitter",   "npc_vj_horde_vomitter",    0.15, 1, true, 1, 1, 1.5, 1)
