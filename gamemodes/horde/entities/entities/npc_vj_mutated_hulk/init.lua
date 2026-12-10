@@ -50,7 +50,7 @@ ENT.Immune_Dissolve = true -- Lmao you thought combine balls would work?
 ENT.RunAwayOnUnknownDamage = false
 ENT.InvestigateSoundDistance = 100 -- How far away can the SNPC hear sounds? | This number is timed by the calculated volume of the detectable sound.
 ENT.FindEnemy_CanSeeThroughWalls = true -- Should it be able to see through walls and objects? | Can be useful if you want to make it know where the enemy is at all times
-ENT.AnimationPlaybackRate = 1.25
+ENT.AnimPlaybackRate = 1.25
 
 ENT.GeneralSoundPitch1 = 60
 ENT.GeneralSoundPitch2 = 65

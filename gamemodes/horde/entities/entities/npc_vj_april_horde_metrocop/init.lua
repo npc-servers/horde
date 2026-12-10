@@ -92,7 +92,7 @@ function ENT:CustomOnInitialize()
 	self:Give( "weapon_vj_april_horde_pistol" )
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:OnPlayCreateSound( sdData, sdFile )
+function ENT:OnCreateSound( sdData, sdFile )
 	if VJ_HasValue( self.SoundTbl_MeleeAttack, sdFile ) or VJ_HasValue( self.SoundTbl_IdleDialogue, sdFile ) or VJ_HasValue( self.SoundTbl_Pain, sdFile ) or VJ_HasValue( self.SoundTbl_Death, sdFile ) then
 		return
 	end

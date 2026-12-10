@@ -104,7 +104,7 @@ function ENT:CustomOnInitialize()
 	VJ_EmitSound( self, "npc/combine_gunship/see_enemy.wav", 140, 100 )
 end
 
-function ENT:OnPlayCreateSound( sdData, sdFile )
+function ENT:OnCreateSound( sdData, sdFile )
 	if VJ_HasValue( self.SoundTbl_MeleeAttack, sdFile ) or VJ_HasValue( self.SoundTbl_IdleDialogue, sdFile ) or VJ_HasValue( self.SoundTbl_Pain, sdFile ) or VJ_HasValue( self.SoundTbl_Death, sdFile ) then return end
 	VJ_EmitSound( self, sdCombine_Radio_On, 75, 100 )
 	timer.Simple( SoundDuration( sdFile ), function() 

@@ -191,7 +191,7 @@ function ENT:Garg_ResetFlame()
 	self.AnimTbl_IdleStand = {ACT_IDLE}
 	self.NextIdleStandTime = 0
 	self.DisableChasingEnemy = false
-	VJ_STOPSOUND(self.Garg_FlameSd)
+	VJ.STOPSOUND(self.Garg_FlameSd)
 	self:StopParticles()
 end
 
@@ -219,7 +219,7 @@ function ENT:MultipleMeleeAttacks()
 end
 
 function ENT:CustomOnThink()
-	if self.Garg_AbleToFlame == false or self.AttackType != VJ_ATTACK_RANGE or !IsValid(self:GetEnemy()) then
+	if self.Garg_AbleToFlame == false or self.AttackType != VJ.ATTACK_TYPE_RANGE or !IsValid(self:GetEnemy()) then
 		self:Garg_ResetFlame()
 	end
 	if self.Critical then
@@ -276,7 +276,7 @@ function ENT:CustomOnThink()
 			self:SetLocalVelocity(self:GetMoveVelocity() * 2)
 		end
 	else
-		--self.AnimationPlaybackRate = 1.5
+		--self.AnimPlaybackRate = 1.5
 		self:SetLocalVelocity(self:GetMoveVelocity() * 1.5)
 	end
 	ParticleEffectAttach("vj_rpg1_flare", PATTACH_POINT_FOLLOW, self, 1)
@@ -349,7 +349,7 @@ function ENT:MultipleRangeAttacks()
 end
 
 function ENT:CustomOnRemove()
-	VJ_STOPSOUND(self.Garg_FlameSd)
+	VJ.STOPSOUND(self.Garg_FlameSd)
 end
 
 function ENT:CustomOnThink_AIEnabled()
@@ -362,7 +362,7 @@ function ENT:CustomOnThink_AIEnabled()
 		self:StopMoving()
 		util.VJ_SphereDamage(self, self, self:GetPos() + self:OBBCenter() + self:GetForward()*50, range, 2, DMG_BURN, true, true, {UseCone=true, UseConeDegree=30}, function(ent) if HORDE:IsPlayerOrMinion(ent) then ent:Horde_AddDebuffBuildup(HORDE.Status_Necrosis, 7, self) end end)
 		-- COSMETICS: Sound, particle and decal
-		self.Garg_FlameSd = VJ_CreateSound(self, "horde/gargantua/gar_flamerun1.ogg")
+		self.Garg_FlameSd = VJ.CreateSound(self, "horde/gargantua/gar_flamerun1.ogg")
 		self:StopParticles()
 		ParticleEffectAttach("xen_destroyer_flame", PATTACH_POINT_FOLLOW, self, 2)
 		ParticleEffectAttach("xen_destroyer_flame", PATTACH_POINT_FOLLOW, self, 3)
