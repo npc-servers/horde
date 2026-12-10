@@ -321,7 +321,7 @@ function ENT:Follow(ent, stopIfFollowing)
 	if !IsValid(ent) or self.Dead or GetConVar("ai_disabled"):GetInt() == 1 or self == ent then return false end
 	local isPly = ent:IsPlayer()
 	local isLiving = isPly or ent:IsNPC() -- Is it a living entity?
-	if VJ_IsAlive(ent) && ((isPly && !VJ_CVAR_IGNOREPLAYERS) or (!isPly)) then
+	if ent:Health() > 0 && ((isPly && !VJ_CVAR_IGNOREPLAYERS) or (!isPly)) then
 		local followData = self.FollowData
 		if !self.IsFollowing then
 			if isPly then
