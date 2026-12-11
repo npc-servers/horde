@@ -342,7 +342,7 @@ function HORDE:GetDefaultEnemiesData ()
         {is_boss = true, end_wave = true, unlimited_enemies_spawn = true, enemies_spawn_threshold = 1.0, music = "#horde/music/plague_platoon.mp3", music_duration = 152}, "none")
     end
 
-    if GetConVar( "horde_difficulty" ):GetInt() == 1 then -- CASUAL
+    if GetConVar( "horde_difficulty" ):GetInt() == 1 or GetConVar( "horde_difficulty" ):GetInt() == 8 then -- CASUAL and DEADLY CASUAL
         -- Wave 1
         HORDE:CreateEnemy("Walker",         "npc_vj_horde_walker",          1.00, 1, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Sprinter",       "npc_vj_horde_sprinter",        0.80, 1, false, 1, 1, 1, 1)
@@ -535,7 +535,7 @@ function HORDE:GetDefaultEnemiesData ()
         HORDE:CreateEnemy("Burnzie",            "npc_vj_horde_burnzie",         0.20, 10, true, 1, 1, 1.5, 1)
         HORDE:CreateEnemy("Eschar",             "npc_vj_horde_eschar",          0.10, 10, true, 1, 1, 1.5, 1)
         HORDE:CreateEnemy("Sorcerer",           "npc_vj_horde_sorcerer",        0.03, 10, true, 1, 1, 1.5, 1)
-    elseif GetConVar( "horde_difficulty" ):GetInt() == 8 then -- APRIL-FOOLS
+    elseif GetConVar( "horde_difficulty" ):GetInt() == 9 then -- APRIL-FOOLS
         -- Wave 1
         HORDE:CreateEnemy("Citizen",    "npc_vj_april_horde_citizen",      1.00, 1, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Refugee",    "npc_vj_april_horde_refugee",      0.50, 1, false, 1, 1, 1, 1)
