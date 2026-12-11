@@ -11,7 +11,7 @@ ENT.RadiusDamageRadius = 175 -- How far the damage go? The farther away it's fro
 ENT.RadiusDamage = 250 -- How much damage should it deal? Remember this is a radius damage, therefore it will do less damage the farther away the entity is from its enemy
 ENT.RadiusDamageUseRealisticRadius = false -- Should the damage decrease the farther away the enemy is from the position that the projectile hit?
 ENT.RadiusDamageType = DMG_CLUB -- Damage type
---ENT.DecalTbl_DeathDecals = {"BeerSplash"}
+--ENT.CollisionDecal = {"BeerSplash"}
 --ENT.SoundTbl_Idle = {"npc/antlion/antlion_poisonball1.wav"}
 ENT.SoundTbl_OnCollide = {"physics/concrete/boulder_impact_hard1.wav","physics/concrete/boulder_impact_hard2.wav", "physics/concrete/boulder_impact_hard3.wav"}
 
