@@ -342,7 +342,7 @@ function HORDE:GetDefaultEnemiesData ()
         {is_boss = true, end_wave = true, unlimited_enemies_spawn = true, enemies_spawn_threshold = 1.0, music = "#horde/music/plague_platoon.mp3", music_duration = 152}, "none")
     end
 
-    if GetConVar( "horde_difficulty" ):GetInt() == 1 or GetConVar( "horde_difficulty" ):GetInt() == 8 then -- CASUAL and DEADLY CASUAL
+    if GetConVar( "horde_difficulty" ):GetInt() == 1 or GetConVar( "horde_difficulty" ):GetInt() == 8 then -- CASUAL and HARDCORE
         -- Wave 1
         HORDE:CreateEnemy("Walker",         "npc_vj_horde_walker",          1.00, 1, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Sprinter",       "npc_vj_horde_sprinter",        0.80, 1, false, 1, 1, 1, 1)
