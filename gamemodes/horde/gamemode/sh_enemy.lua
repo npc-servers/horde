@@ -342,7 +342,7 @@ function HORDE:GetDefaultEnemiesData ()
         {is_boss = true, end_wave = true, unlimited_enemies_spawn = true, enemies_spawn_threshold = 1.0, music = "#horde/music/plague_platoon.mp3", music_duration = 152}, "none")
     end
 
-    if GetConVar( "horde_difficulty" ):GetInt() == 1 or GetConVar( "horde_difficulty" ):GetInt() == 8 then -- CASUAL and DEADLY CASUAL
+    if GetConVar( "horde_difficulty" ):GetInt() == 1 then -- CASUAL
         -- Wave 1
         HORDE:CreateEnemy("Walker",         "npc_vj_horde_walker",          1.00, 1, false, 1, 1, 1, 1)
         HORDE:CreateEnemy("Sprinter",       "npc_vj_horde_sprinter",        0.80, 1, false, 1, 1, 1, 1)
@@ -790,7 +790,7 @@ function HORDE:GetDefaultEnemiesData ()
         HORDE:CreateEnemy("Burnzie",                    "npc_vj_horde_burnzie",         0.10, 10, true, 1, 1, 1.5, 1)
         HORDE:CreateEnemy("Eschar",                     "npc_vj_horde_eschar",          0.10, 10, true, 1, 1, 1.5, 1)
         HORDE:CreateEnemy("Sorcerer",                   "npc_vj_horde_sorcerer",        0.02, 10, true, 1, 1, 4, 1)
-        if GetConVar( "horde_difficulty" ):GetInt() == 5 then -- VETERAN
+        if GetConVar( "horde_difficulty" ):GetInt() == 5 or GetConVar( "horde_difficulty" ):GetInt() == 8 then -- VETERAN and HARDCORE
             -- Wave 1
             HORDE:CreateEnemy("Crawler",        "npc_vj_horde_crawler",         0.50, 1, false, 1, 1, 1, 1)
             HORDE:CreateEnemy("Fast Zombie",    "npc_vj_horde_fast_zombie",     0.25, 1, false, 1, 1, 1, 1)
