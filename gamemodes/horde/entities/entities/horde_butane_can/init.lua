@@ -4,15 +4,15 @@ include( "shared.lua" )
 
 function ENT:Initialize()
     self:SetModel( "models/props_junk/gascan001a.mdl" )
-    self:PhysicsInit(SOLID_VPHYSICS)
-    self:SetMoveType(MOVETYPE_VPHYSICS)
-    self:SetCollisionGroup(COLLISION_GROUP_PLAYER_MOVEMENT)
-    self:SetUseType(SIMPLE_USE)
+    self:PhysicsInit( SOLID_VPHYSICS )
+    self:SetMoveType( MOVETYPE_VPHYSICS )
+    self:SetCollisionGroup( COLLISION_GROUP_PLAYER_MOVEMENT )
+    self:SetUseType( SIMPLE_USE )
 
     local phys = self:GetPhysicsObject()
     if phys:IsValid() then
         phys:Wake()
-        phys:EnableGravity(true)
+        phys:EnableGravity( true )
     end
 
     timer.Simple( 2, function ()
@@ -39,12 +39,14 @@ function ENT:Initialize()
     self.Removing = false
     self:PhysWake()
 end
+
 function ENT:OnTakeDamage( dmginfo )
     if dmginfo:GetAttacker() == self.Horde_Owner then
         self:Detonate()
     end
 -- DO NOT TRY TO GIVE THIS UNHOLY DEVICE HEALTH, CAUSES CRASHES, WHY? NO CLUE!
 end
+
 local snd = Sound( "npc/roller/mine/rmine_predetonate.wav" )
 function ENT:StartTouch( ent )
     if self.Removing then return end
@@ -58,19 +60,21 @@ function ENT:StartTouch( ent )
         end )
     end
 end
+
 function ENT:PhysicsCollide( data, phys )
     if ( data.Speed > 50 ) then self:EmitSound( Sound("Grenade.ImpactSoft") ) end
-    if (data.HitEntity:GetClass() == "projectile_horde_flaregun_flare") and data.HitEntity:GetOwner() == self.Horde_Owner then
-            if not self:IsValid() then return end
-            self:Detonate()
+    if ( data.HitEntity:GetClass() == "projectile_horde_flaregun_flare" ) and data.HitEntity:GetOwner() == self.Horde_Owner then
+        if not self:IsValid() then return end
+        self:Detonate()
     end
-
 end
+
 function ENT:Use(ply)
     if ( self:IsPlayerHolding() ) then return end
     if ply ~= self.Horde_Owner then return end
     ply:PickupObject( self )
 end
+
 function ENT:Detonate()
     if self.Detonated then return end
     self.Detonated = true
@@ -95,21 +99,22 @@ function ENT:Detonate()
     end
 
     local ply = self.Horde_Owner
-        local cloud = ents.Create("arccw_horde_butane_fire")
+    local cloud = ents.Create( "arccw_horde_butane_fire" )
 
-    if not IsValid(cloud) then return end
+    if not IsValid( cloud ) then return end
 
-    local vel = Vector(math.Rand(-1, 1), math.Rand(-1, 1), math.Rand(-1, 1)) * 1500
+    local vel = Vector( math.Rand( -1, 1 ), math.Rand( -1, 1 ), math.Rand( -1, 1 ) ) * 1500
 
-    cloud:SetPos(self:GetPos() - (self:GetVelocity() * FrameTime()))
-    cloud:SetAbsVelocity(vel + self:GetVelocity())
-    cloud:SetOwner(ply)
+    cloud:SetPos( self:GetPos() - ( self:GetVelocity() * FrameTime() ) )
+    cloud:SetAbsVelocity( vel + self:GetVelocity() )
+    cloud:SetOwner( ply )
     cloud:Spawn()
     self:Remove()
 end
+
 function ENT:OnRemove()
     local ply = self.Horde_Owner
- timer.Simple( 7, function ()
+    timer.Simple( 7, function ()
         if not ply:IsValid() then return end
         if ply:Horde_GetGadget() ~= "gadget_butane_can" then return end
         if ply:Horde_GetGadgetCharges() >= 3 then
