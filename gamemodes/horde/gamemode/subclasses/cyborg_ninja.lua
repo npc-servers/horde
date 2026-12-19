@@ -5,7 +5,7 @@ SUBCLASS.Icon = "subclasses/cyborg_ninja.png" -- Required, Subclass Icon
 SUBCLASS.Description = [[
 Berserker subclass.
 Deals high single target melee damage using a blade mode that drains armor while active]] -- Required
-SUBCLASS.BasePerk = "totikfr_base"
+SUBCLASS.BasePerk = "cyborg_ninja_base"
 SUBCLASS.Perks = { -- 
     [1] = {title = "Filtering", choices = {"cyborg_ninja_nanodetoxifiers", "cyborg_ninja_inhuman"}},
     [2] = {title = "Mobility", choices = {"cyborg_ninja_respirocytes", "cyborg_ninja_agility"}},
