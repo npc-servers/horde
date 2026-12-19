@@ -72,8 +72,32 @@ end
 
 HORDE.InvalidateHordeItemCache = 1
 HORDE.CachedHordeItems = nil
+local function Horde_AddCyborgNinjaTestWhitelist()
+    for _, item in pairs(HORDE.items) do
+        if item.whitelist and item.whitelist["Cyborg Ninja"] then
+            item.whitelist["cyborg_ninja_test"] = true
+        end
+
+        if item.starter_classes then
+            local has_cyborg_ninja = false
+            local has_test_class = false
+            for _, class in pairs(item.starter_classes) do
+                if class == "Cyborg Ninja" then has_cyborg_ninja = true end
+                if class == "cyborg_ninja_test" then has_test_class = true end
+            end
+            if has_cyborg_ninja and not has_test_class then
+                table.insert(item.starter_classes, "cyborg_ninja_test")
+            end
+        end
+    end
+
+    if HORDE.starter_weapons["Cyborg Ninja"] and not HORDE.starter_weapons["cyborg_ninja_test"] then
+        HORDE.starter_weapons["cyborg_ninja_test"] = HORDE.starter_weapons["Cyborg Ninja"]
+    end
+end
 HORDE.GetCachedHordeItems = function()
     if HORDE.InvalidateHordeItemCache == 1 then
+        Horde_AddCyborgNinjaTestWhitelist()
         local tab = util.TableToJSON( HORDE.items )
         local str = util.Compress( tab )
         HORDE.CachedHordeItems = str

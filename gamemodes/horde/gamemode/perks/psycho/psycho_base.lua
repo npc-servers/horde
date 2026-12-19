@@ -37,11 +37,13 @@ end
 
 PERK.Hooks.Horde_PrecomputePerkLevelBonus = function (ply)
     if SERVER then
-        ply:Horde_SetPerkLevelBonus("psycho_base", math.min(0.20, 0.05 + 0.006 * ply:Horde_GetLevel("Psycho")))
+        local level = tonumber(ply:Horde_GetLevel("Psycho")) or 0
+        ply:Horde_SetPerkLevelBonus("psycho_base", math.min(0.20, 0.05 + 0.006 * level))
     end
 end
 
 PERK.Hooks.PlayerTick = function (ply, mv)
+    if not ply:Horde_GetPerk("psycho_base") then return end
     if ply.Horde_In_Blade_Mode and CurTime() >= ply.Horde_HealthDegenCurTime then
         ply:SetHealth(math.max(1, ply:Health() - 1))
         ply.Horde_HealthDegenCurTime = CurTime() + 0.2
