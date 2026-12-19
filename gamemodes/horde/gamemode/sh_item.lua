@@ -188,7 +188,7 @@ function HORDE:GetDefaultGadgets()
     HORDE:CreateGadgetItem( "gadget_projectile_launcher_blast", 2500, 2, { Demolition = true, Warlock = true }, { Demolition = 10 }, nil, { HORDE.DMG_BLAST } )
     HORDE:CreateGadgetItem( "gadget_nitrous_propellor", 2500, 2, { Demolition = true, Warlock = true }, { Demolition = 15 } )
     HORDE:CreateGadgetItem( "gadget_ied", 3000, 3, { Demolition = true, Warlock = true }, { Demolition = 20 }, nil, { HORDE.DMG_BLAST } )
-    HORDE:CreateGadgetItem( "gadget_nuke", 3000, 4, { Demolition = true, Warlock = true }, { Demolition = 25 }, nil, { HORDE.DMG_BLAST } )
+    HORDE:CreateGadgetItem( "gadget_nuke", 4000, 4, { Demolition = true, Warlock = true }, { Demolition = 25 }, nil, { HORDE.DMG_BLAST } )
 
     -- Ghost --
     HORDE:CreateGadgetItem( "gadget_optical_camouflage", 2500, 1, { Ghost = true, Gunslinger = true }, { Ghost = 5 } )
@@ -900,9 +900,9 @@ function HORDE:GetDefaultItemsData()
         { Demolition = true },
         15, -1, nil, nil, { Demolition = 5 }, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
     HORDE:CreateItem( "Explosive", "M202", "arccw_horde_m202", 3500, 10,
-        "M202 Flame Assault Shoulder.\nAmerican rocket launcher designed to replace the flamethrowers used in World War II.",
-        { Demolition = true },
-        20, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
+        "M202 Flame Assault Shoulder.\nAmerican rocket launcher designed to replace the flamethrowers used in World War II.\nRockets leave behind burning napalm on impact.",
+        { Demolition = true, Cremator = true },
+        20, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST, HORDE.DMG_FIRE }, { HORDE.Infusion_Quality } )
     -- HORDE:CreateItem( "Explosive", "Thermite", "arccw_horde_nade_incendiary", 1500, 1,
         -- "Generates a pool of fire after some delay.\nSets everything on fire within its effect.",
         -- { Cremator = true },
