@@ -157,7 +157,7 @@ local function Horde_LoadPerks()
     end
 
     for subclass_name, subclass in pairs(HORDE.subclasses) do
-        prefix = "horde/gamemode/perks/" .. subclass_name .. "/"
+        prefix = "horde/gamemode/perks/" .. (subclass.PerkFolder or subclass_name) .. "/"
         for _, f in ipairs(file.Find(prefix .. "*", "LUA")) do
             PERK = {}
             AddCSLuaFile(prefix .. f)

@@ -16,7 +16,7 @@ PERK.Hooks.Horde_OnPlayerCritical = function (ply, npc, bonus, hitgroup, dmginfo
 end
 
 PERK.Hooks.Horde_OnPlayerDamagePost = function (ply, npc, bonus, hitgroup, dmginfo)
-    if ply.Horde_In_Frenzy_Mode and ply:Horde_GetPerk("psycho_bestial_wrath") and HORDE:IsMeleeDamage(dmginfo) then
+    if ply.Horde_In_Blade_Mode and ply:Horde_GetPerk("psycho_bestial_wrath") and HORDE:IsMeleeDamage(dmginfo) then
         local dmg = DamageInfo()
         dmg:SetAttacker(ply)
         dmg:SetInflictor(npc)
