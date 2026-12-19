@@ -17,3 +17,7 @@ SUBCLASS.Perks = { --
 
 
 -- whoever originally made these filenames for the baseperk and perks needs to be shot, why were they named totikfr????
+
+
+
+

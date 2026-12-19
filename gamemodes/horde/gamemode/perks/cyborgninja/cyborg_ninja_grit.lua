@@ -1,6 +1,6 @@
 PERK.PrintName = "Grit"
 PERK.Description = "Gain {1} physical damage resistance and +{2} block."
-PERK.Icon = "materials/perks/graceful_guard.png"
+PERK.Icon = "materials/perks/bushido.png"
 PERK.Params = {
     [1] = {value = 0.2, percent = true},
     [2] = {value = 3},

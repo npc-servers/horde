@@ -1,6 +1,6 @@
 PERK.PrintName = "Agility"
 PERK.Description = "Gain {1} movement speed. Melee attacks outside Blade Mode restore {2} armor."
-PERK.Icon = "materials/perks/nanomachine.png"
+PERK.Icon = "materials/perks/breathing_technique.png"
 PERK.Params = {
     [1] = {value = 0.25, percent = true},
     [2] = {value = 10},

@@ -1,6 +1,6 @@
 PERK.PrintName = "Man"
 PERK.Description = "Melee attacks build Bleeding based on {1} of damage, deal {2} more damage, and leech {3} health."
-PERK.Icon = "materials/perks/bloodlust.png"
+PERK.Icon = "materials/perks/graceful_guard.png"
 PERK.Params = {
     [1] = {value = 0.1, percent = true},
     [2] = {value = 0.5, percent = true},

@@ -1,6 +1,6 @@
 PERK.PrintName = "Machine"
 PERK.Description = "Blade Mode melee damage increased by {1}. Blade Mode drains an additional {2} armor per second."
-PERK.Icon = "materials/perks/samurai/demon_strike.png"
+PERK.Icon = "materials/perks/bloodlust.png"
 PERK.Params = {
     [1] = {value = 2, percent = true},
     [2] = {value = 1},

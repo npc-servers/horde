@@ -1,6 +1,6 @@
 PERK.PrintName = "Inhuman"
 PERK.Description = "Gain immunity to Bleeding and poison damage. Increase max health by {1} and max armor by {2}."
-PERK.Icon = "materials/perks/berserk.png"
+PERK.Icon = "materials/perks/heightened_reflex.png"
 PERK.Params = {
     [1] = {value = 25},
     [2] = {value = 50},

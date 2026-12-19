@@ -1,6 +1,6 @@
 PERK.PrintName = "Nanodetoxifiers"
 PERK.Description = "While in Blade Mode, gain immunity to all status effects. \nBlade Mode drains an additional {1} armor per second."
-PERK.Icon = "materials/perks/unwavering_guard.png"
+PERK.Icon = "materials/perks/metamorphosis.png"
 PERK.Params = {
     [1] = {value = 1},
 }

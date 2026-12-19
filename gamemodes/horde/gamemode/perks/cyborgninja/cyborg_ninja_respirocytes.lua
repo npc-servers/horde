@@ -1,6 +1,6 @@
 PERK.PrintName = "Respirocytes"
-PERK.Description = "While in Blade Mode, gain {1} movement speed. Blade Mode drains an additional {2} armor per second. Kills in Blade Mode restore {3} armor."
-PERK.Icon = "materials/perks/artificer/purge.png"
+PERK.Description = "While in Blade Mode, gain {1} movement speed. Blade Mode drains an additional {2} armor per second. \nKills in Blade Mode restore {3} armor."
+PERK.Icon = "materials/perks/drain.png"
 PERK.Params = {
     [1] = {value = 0.5, percent = true},
     [2] = {value = 1},

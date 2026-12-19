@@ -1,6 +1,6 @@
 PERK.PrintName = "Reinforcement"
 PERK.Description = "While in Blade Mode, gain +{1} block. Melee attacks grant {2} barrier. Blade Mode drains an additional {3} armor per second."
-PERK.Icon = "materials/perks/samurai/blade_dance.png"
+PERK.Icon = "materials/perks/nanomachine.png"
 PERK.Params = {
     [1] = {value = 5},
     [2] = {value = 10},
