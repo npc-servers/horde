@@ -1,4 +1,4 @@
-SUBCLASS.PrintName = "cyborg_ninja_test" -- Required
+SUBCLASS.PrintName = "cyborg_ninja" -- Required
 SUBCLASS.UnlockCost = 100 -- How many skull tokens are required to unlock this class
 SUBCLASS.ParentClass = HORDE.Class_Berserker -- Required for any new classes
 SUBCLASS.Icon = "subclasses/cyborg_ninja.png" -- Required, Subclass Icon
