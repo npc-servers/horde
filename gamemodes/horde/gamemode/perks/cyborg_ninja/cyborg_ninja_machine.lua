@@ -13,7 +13,7 @@ PERK.Hooks = {}
 
 PERK.Hooks.Horde_OnPlayerDamagePost = function (ply, npc, bonus, hitgroup, dmginfo)
 	if not ply:Horde_GetPerk("totikfr_31") then return end
-	if ply.Horde_In_Frenzy_Mode then return end
+	if ply.Horde_In_Blade_Mode then return end
 	if ply.Horde_Ripper_Mode then return end
     if HORDE:IsMeleeDamage(dmginfo) then
 		ply:SetArmor(math.min(ply:GetMaxArmor(),ply:Armor()+1))

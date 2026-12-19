@@ -11,7 +11,7 @@ PERK.Hooks = {}
 
 PERK.Hooks.Horde_OnPlayerDamageTaken = function(ply, dmginfo, bonus)
     if not ply:Horde_GetPerk("totikfr_32")  then return end
-	if not ply.Horde_In_Frenzy_Mode then return end
+	if not ply.Horde_In_Blade_Mode then return end
     bonus.resistance = bonus.resistance + 0.35
 end
 

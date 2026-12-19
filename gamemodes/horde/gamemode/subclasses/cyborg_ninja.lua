@@ -1,16 +1,16 @@
-SUBCLASS.PrintName = "Cyborg Ninja" -- Required
+SUBCLASS.PrintName = "CyborgNinja" -- Required
 SUBCLASS.UnlockCost = 100 -- How many skull tokens are required to unlock this class
 SUBCLASS.ParentClass = HORDE.Class_Berserker -- Required for any new classes
 SUBCLASS.Icon = "subclasses/cyborg_ninja.png" -- Required, Subclass Icon
 SUBCLASS.Description = [[
 Berserker subclass.
-Deals huge damage in Blade Mode.]] -- Required
+Deals high single target melee damage using a blade mode that drains armor while active]] -- Required
 SUBCLASS.BasePerk = "totikfr_base"
 SUBCLASS.Perks = { -- 
-    [1] = {title = "Enhancements", choices = {"totikfr_12", "totikfr_11"}},
-    [2] = {title = "Technique", choices = {"totikfr_21", "totikfr_22"}},
-    [3] = {title = "Technology", choices = {"totikfr_31", "totikfr_32"}},
-    [4] = {title = "Combat Arts", choices = {"totikfr_42", "totikfr_41"}},
+    [1] = {title = "Filtering", choices = {"cyborg_ninja_nanodetoxifiers", "cyborg_ninja_inhuman"}},
+    [2] = {title = "Mobility", choices = {"cyborg_ninja_respirocytes", "cyborg_ninja_agility"}},
+    [3] = {title = "Defense", choices = {"cyborg_ninja_reinforcement", "cyborg_ninja_grit"}},
+    [4] = {title = "Philosophy", choices = {"cyborg_ninja_machine", "cyborg_ninja_man"}},
 } -- Required
 
 

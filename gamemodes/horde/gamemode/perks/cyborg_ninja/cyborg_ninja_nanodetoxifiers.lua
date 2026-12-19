@@ -1,4 +1,4 @@
-PERK.PrintName = "Exoskeleton"
+PERK.PrintName = "Nanodetoxifiers"
 PERK.Description = "{1} increased max health and max armor. \nRegenerate {2} health per second. \nGain immunity to poison damage."
 PERK.Icon = "materials/perks/unwavering_guard.png"
 PERK.Params = {

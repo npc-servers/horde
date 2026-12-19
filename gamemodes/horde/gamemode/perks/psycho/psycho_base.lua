@@ -42,7 +42,7 @@ PERK.Hooks.Horde_PrecomputePerkLevelBonus = function (ply)
 end
 
 PERK.Hooks.PlayerTick = function (ply, mv)
-    if ply.Horde_In_Frenzy_Mode and CurTime() >= ply.Horde_HealthDegenCurTime then
+    if ply.Horde_In_Blade_Mode and CurTime() >= ply.Horde_HealthDegenCurTime then
         ply:SetHealth(math.max(1, ply:Health() - 1))
         ply.Horde_HealthDegenCurTime = CurTime() + 0.2
     end
@@ -56,7 +56,7 @@ PERK.Hooks.PlayerSwitchFlashlight = function (ply, switchOn)
             net.WriteUInt(HORDE.Status_Frenzy_Mode, 8)
             net.WriteUInt(1, 8)
         net.Send(ply)
-        ply.Horde_In_Frenzy_Mode = true
+        ply.Horde_In_Blade_Mode = true
         ply.Horde_HealthDegenCurTime = CurTime()
         ply:ScreenFade(SCREENFADE.STAYOUT, Color(200, 112, 121, 20), 0.2, 5)
     else
@@ -65,19 +65,19 @@ PERK.Hooks.PlayerSwitchFlashlight = function (ply, switchOn)
             net.WriteUInt(HORDE.Status_Frenzy_Mode, 8)
             net.WriteUInt(0, 8)
         net.Send(ply)
-        ply.Horde_In_Frenzy_Mode = nil
+        ply.Horde_In_Blade_Mode = nil
         ply:ScreenFade(SCREENFADE.PURGE, Color(200, 112, 121, 0), 0.1, 0.1)
     end
 end
 
 PERK.Hooks.Horde_OnPlayerCriticalCheck = function (ply, npc, bonus, hitgroup, dmginfo, crit_bonus)
-    if ply.Horde_In_Frenzy_Mode and ply:Horde_GetPerk("psycho_base") then
+    if ply.Horde_In_Blade_Mode and ply:Horde_GetPerk("psycho_base") then
         crit_bonus.increase = crit_bonus.increase + 1
     end
 end
 
 PERK.Hooks.Horde_OnPlayerHeal = function (ply, healinfo)
-    if ply.Horde_In_Frenzy_Mode and ply:Horde_GetPerk("psycho_base") then
+    if ply.Horde_In_Blade_Mode and ply:Horde_GetPerk("psycho_base") then
         healinfo.amount = healinfo.amount * 2
     end
 end

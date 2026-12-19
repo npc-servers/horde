@@ -57,7 +57,7 @@ end
 PERK.Hooks.Horde_OnPlayerDamageTaken = function(ply, dmginfo, bonus)
     if not ply:Horde_GetPerk("totikfr_22")  then return end
 	
-	if ply:Horde_GetPerk("totikfr_22") and HORDE:IsPhysicalDamage(dmginfo) and ply.Horde_In_Frenzy_Mode and ply.Horde_CheckCyborgDodge and ply.Horde_DoCyborgDodge then
+	if ply:Horde_GetPerk("totikfr_22") and HORDE:IsPhysicalDamage(dmginfo) and ply.Horde_In_Blade_Mode and ply.Horde_CheckCyborgDodge and ply.Horde_DoCyborgDodge then
 			bonus.resistance = bonus.resistance + 1.0	
 			
 			local e = EffectData()
