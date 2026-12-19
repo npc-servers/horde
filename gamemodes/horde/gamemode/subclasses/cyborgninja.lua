@@ -1,10 +1,10 @@
-SUBCLASS.PrintName = "CyborgNinja" -- Required
+SUBCLASS.PrintName = "cyborgninja" -- Required
 SUBCLASS.UnlockCost = 100 -- How many skull tokens are required to unlock this class
 SUBCLASS.ParentClass = HORDE.Class_Berserker -- Required for any new classes
 SUBCLASS.Icon = "subclasses/cyborg_ninja.png" -- Required, Subclass Icon
 SUBCLASS.Description = [[
 Berserker subclass.
-Deals high single target melee damage using a blade mode that drains armor while active]] -- Required
+Deals high single target melee damage using a blade mode that drains armor while active ]] -- Required
 SUBCLASS.BasePerk = "cyborg_ninja_base"
 SUBCLASS.Perks = { -- 
     [1] = {title = "Filtering", choices = {"cyborg_ninja_nanodetoxifiers", "cyborg_ninja_inhuman"}},

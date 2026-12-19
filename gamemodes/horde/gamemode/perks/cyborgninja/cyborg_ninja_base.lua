@@ -58,7 +58,20 @@ PERK.Hooks.PlayerTick = function (ply, mv)
 	if not ply:Horde_GetPerk("cyborg_ninja_base") then return end
 	if SERVER then
     if ply.Horde_In_Blade_Mode and CurTime() >= ply.Horde_Armor_Drain_Time then
-        ply:SetArmor(math.max(0, ply:Armor() - 1))
+        local armor_drain = 1
+        if ply:Horde_GetPerk("cyborg_ninja_nanodetoxifiers") then
+            armor_drain = armor_drain + 1
+        end
+        if ply:Horde_GetPerk("cyborg_ninja_respirocytes") then
+            armor_drain = armor_drain + 1
+        end
+        if ply:Horde_GetPerk("cyborg_ninja_reinforcement") then
+            armor_drain = armor_drain + 1
+        end
+        if ply:Horde_GetPerk("cyborg_ninja_machine") then
+            armor_drain = armor_drain + 1
+        end
+        ply:SetArmor(math.max(0, ply:Armor() - armor_drain))
         ply.Horde_Armor_Drain_Time = CurTime() + 1
     end
 		if ply:Armor()<1 or not ply:Alive() then
