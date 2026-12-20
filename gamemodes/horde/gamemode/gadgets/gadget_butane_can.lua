@@ -11,32 +11,31 @@ GADGET.Params = {
 }
 GADGET.Hooks = {}
 
-GADGET.Hooks.Horde_UseActiveGadget = function( ply )
-    if CLIENT then return end
-    if ply:Horde_GetGadget() ~= "gadget_butane_can" then return end
-    if not ply.Horde_Butane_Cans then ply.Horde_Butane_Cans = {} end
+if SERVER then
+    GADGET.Hooks.Horde_UseActiveGadget = function( ply )
+        if ply:Horde_GetGadget() ~= "gadget_butane_can" then return end
+        if not ply.Horde_Butane_Cans then ply.Horde_Butane_Cans = {} end
 
-    if ply:Horde_GetGadgetCharges() <= 0 then return end
-    if ply:Horde_GetGadgetCharges() == 3 then
-        ply.Horde_Butane_Cans = {}
+        if ply:Horde_GetGadgetCharges() <= 0 then return end
+        if ply:Horde_GetGadgetCharges() == 3 then
+            ply.Horde_Butane_Cans = {}
+        end
+
+        local pos = ply:EyePos()
+        local dir = ply:GetAimVector()
+        local drop_pos = pos + dir * 50
+        drop_pos.z = pos.z
+
+        local ent = ents.Create( "horde_butane_can" )
+        ent:SetPos( drop_pos )
+        ent.Horde_Owner = ply
+        ent:SetAngles( Angle( 0, ply:GetAngles().y, 0 ) )
+        ent:Spawn()
+
+        table.insert( ply.Horde_Butane_Cans, ent )
+        ply:Horde_SetGadgetCharges( ply:Horde_GetGadgetCharges() - 1 )
     end
 
-    local pos = ply:EyePos()
-    local dir = ply:GetAimVector()
-    local drop_pos = pos + dir * 50
-    drop_pos.z = pos.z
-
-    local ent = ents.Create( "horde_butane_can" )
-    ent:SetPos( drop_pos )
-    ent.Horde_Owner = ply
-    ent:SetAngles( Angle( 0, ply:GetAngles().y, 0 ) )
-    ent:Spawn()
-
-    table.insert( ply.Horde_Butane_Cans, ent )
-    ply:Horde_SetGadgetCharges( ply:Horde_GetGadgetCharges() - 1 )
-end
-
-if SERVER then
     GADGET.Hooks.Horde_OnSetGadget = function( ply, gadget )
         if gadget ~= "gadget_butane_can" then return end
         if not ply.Horde_Butane_Cans then ply.Horde_Butane_Cans = {} end
