@@ -15,8 +15,7 @@ Blade Mode disables passive suit power regen
 {8} increased melee damage in Blade Mode.
 
 ]]
--- need to rework this so I have passive armor regen and everything here works properly, I want to get this working before I unfuck the perks
--- 
+
 PERK.Icon = "materials/subclasses/cyborg_ninja.png"
 -- I had to clean up the base suit power regen with some hardcoding as it wasn't working as I wanted it to
 -- thats why the params are not starting at 1
@@ -30,9 +29,6 @@ PERK.Params = {
 
 }
 PERK.Hooks = {}
-
-
-
 
 HORDE:RegisterStatus("Blade_Mode", "materials/subclasses/cyborg_ninja.png") 
 -- this computes the the armor regen and the armor regen
@@ -68,10 +64,6 @@ PERK.Hooks.Horde_OnSetMaxArmor = function(ply, bonus)
 
     bonus.add = bonus.add + ply:Horde_GetPerkLevelBonus("cyborg_ninja_base_armor_max")
 end
-
-
-
-
 
 -- this function handles the armor decay of blade mode and exiting blade mode
 PERK.Hooks.PlayerTick = function (ply, mv)

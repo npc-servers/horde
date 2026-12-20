@@ -1,4 +1,4 @@
-SUBCLASS.PrintName = "cyborg_ninja" -- Required
+SUBCLASS.PrintName = "Cyborg Ninja" -- Required
 SUBCLASS.UnlockCost = 100 -- How many skull tokens are required to unlock this class
 SUBCLASS.ParentClass = HORDE.Class_Berserker -- Required for any new classes
 SUBCLASS.Icon = "subclasses/cyborg_ninja.png" -- Required, Subclass Icon
@@ -13,10 +13,4 @@ SUBCLASS.Perks = { --
     [4] = {title = "Philosophy", choices = {"cyborg_ninja_machine", "cyborg_ninja_man"}},
 } -- Required
 
-
-
 -- whoever originally made these filenames for the baseperk and perks needs to be shot, why were they named totikfr????
-
-
-
-
