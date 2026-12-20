@@ -42,8 +42,8 @@ function entmeta:Horde_RemoveEffect_Molotov()
     end
 end
 
-function ENT:StartTouch( ent )
-    if SERVER then
+if SERVER then
+    function ENT:StartTouch( ent )
         if self.TouchedEntities[ent:GetCreationID()] and ent.horde_effect_Molotov then return end
 
         if ent:IsPlayer() or ent:IsNPC() then
@@ -51,10 +51,8 @@ function ENT:StartTouch( ent )
             ent:Horde_AddEffect_Molotov( self )
         end
     end
-end
 
-function ENT:EndTouch( ent )
-    if SERVER then
+    function ENT:EndTouch( ent )
         if not ( ent:IsNPC() or ent:IsPlayer() ) then return end
 
         self.TouchedEntities[ent:GetCreationID()] = nil
@@ -63,8 +61,9 @@ function ENT:EndTouch( ent )
 end
 
 function ENT:Initialize()
-   self:SetSolid( SOLID_OBB )
+    self:SetSolid( SOLID_OBB )
     self:SetMoveType( MOVETYPE_VPHYSICS )
+
     if SERVER then
         self:SetModel( self.Model )
         self:PhysicsInit( SOLID_OBB )
