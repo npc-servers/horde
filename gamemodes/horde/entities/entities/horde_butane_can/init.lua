@@ -44,7 +44,7 @@ function ENT:OnTakeDamage( dmginfo )
     if dmginfo:GetAttacker() == self.Horde_Owner then
         self:Detonate()
     end
--- DO NOT TRY TO GIVE THIS UNHOLY DEVICE HEALTH, CAUSES CRASHES, WHY? NO CLUE!
+    -- DO NOT TRY TO GIVE THIS UNHOLY DEVICE HEALTH, CAUSES CRASHES, WHY? NO CLUE!
 end
 
 local snd = Sound( "npc/roller/mine/rmine_predetonate.wav" )
@@ -61,25 +61,31 @@ function ENT:StartTouch( ent )
     end
 end
 
-function ENT:PhysicsCollide( data, phys )
-    if ( data.Speed > 50 ) then self:EmitSound( Sound("Grenade.ImpactSoft") ) end
-    if ( data.HitEntity:GetClass() == "projectile_horde_flaregun_flare" ) and data.HitEntity:GetOwner() == self.Horde_Owner then
+function ENT:PhysicsCollide( data )
+    if ( data.Speed > 50 ) then self:EmitSound( Sound( "Grenade.ImpactSoft" ) ) end
+
+    if data.HitEntity:GetClass() == "projectile_horde_flaregun_flare" and data.HitEntity:GetOwner() == self.Horde_Owner then
         if not self:IsValid() then return end
+
         self:Detonate()
     end
 end
 
-function ENT:Use(ply)
-    if ( self:IsPlayerHolding() ) then return end
+function ENT:Use( ply )
+    if self:IsPlayerHolding() then return end
     if ply ~= self.Horde_Owner then return end
+
     ply:PickupObject( self )
 end
 
 function ENT:Detonate()
     if self.Detonated then return end
+
     self.Detonated = true
     self.Removing = true
+
     local pos = self:GetPos()
+
     local eff = EffectData()
     eff:SetStart( pos )
     eff:SetOrigin( pos )
@@ -117,6 +123,7 @@ function ENT:OnRemove()
     timer.Simple( 7, function ()
         if not ply:IsValid() then return end
         if ply:Horde_GetGadget() ~= "gadget_butane_can" then return end
+
         if ply:Horde_GetGadgetCharges() >= 3 then
             ply:Horde_SetGadgetCharges( 3 )
         else

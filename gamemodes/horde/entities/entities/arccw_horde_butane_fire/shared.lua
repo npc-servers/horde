@@ -20,17 +20,19 @@ local entmeta = FindMetaTable( "Entity" )
 function entmeta:Horde_AddEffect_Molotov( ent )
     if self.horde_effect_Molotov then return end
     self.horde_effect_Molotov = true
+
     local id = self:GetCreationID()
     timer.Create( "Horde_MolotovEffect" .. id, 0.5, 0, function ()
         if not self:IsValid() then timer.Remove( "Horde_MolotovEffect" .. id ) return end
+
         local d = DamageInfo()
-        d:SetDamage(10)
+        d:SetDamage( 10 )
         d:SetAttacker( ent.Owner )
         d:SetInflictor( ent )
         d:SetDamageType( DMG_BURN )
         d:SetDamagePosition( self:GetPos() )
-        self:TakeDamageInfo(d)
-    end)
+        self:TakeDamageInfo( d )
+    end )
 end
 
 function entmeta:Horde_RemoveEffect_Molotov()
@@ -42,9 +44,10 @@ end
 
 function ENT:StartTouch( ent )
     if SERVER then
-        if self.TouchedEntities[ ent:GetCreationID() ] and ent.horde_effect_Molotov then return end
-        if ( ent:IsPlayer() or ent:IsNPC() ) then
-            self.TouchedEntities[ ent:GetCreationID() ] = ent
+        if self.TouchedEntities[ent:GetCreationID()] and ent.horde_effect_Molotov then return end
+
+        if ent:IsPlayer() or ent:IsNPC() then
+            self.TouchedEntities[ent:GetCreationID()] = ent
             ent:Horde_AddEffect_Molotov( self )
         end
     end
@@ -53,7 +56,8 @@ end
 function ENT:EndTouch( ent )
     if SERVER then
         if not ( ent:IsNPC() or ent:IsPlayer() ) then return end
-        self.TouchedEntities[ ent:GetCreationID() ] = nil
+
+        self.TouchedEntities[ent:GetCreationID()] = nil
         ent:Horde_RemoveEffect_Molotov()
     end
 end
@@ -73,18 +77,18 @@ function ENT:Initialize()
 
         if IsValid( phys ) then
             phys:Wake()
-            phys:SetBuoyancyRatio(0)
+            phys:SetBuoyancyRatio( 0 )
         end
 
         self.SpawnTime = CurTime()
         self:Detonate()
-        self.FireTime = math.Rand(2.5, 3.5)
+        self.FireTime = math.Rand( 2.5, 3.5 )
 
         timer.Simple( 0.1, function()
             if not IsValid( self ) then return end
             self:AddSolidFlags( FSOLID_TRIGGER )
             self:SetCollisionGroup( COLLISION_GROUP_PASSABLE_DOOR )
-        end)
+        end )
     end
 end
 
@@ -97,11 +101,14 @@ local fired = {
 }
 
 local function GetFireParticle()
-    return fired[ math.random( #fired ) ]
+    return fired[math.random( #fired )]
 end
 
 function ENT:Think()
-    if not self.SpawnTime then self.SpawnTime = CurTime() end
+    if not self.SpawnTime then
+        self.SpawnTime = CurTime()
+    end
+
     if SERVER then
         for _, e in pairs( ents.FindInSphere( self:GetPos(), 200 ) ) do
             if e:GetClass() == "horde_butane_can" and self:GetOwner() == e.Horde_Owner then
@@ -109,13 +116,14 @@ function ENT:Think()
             end
         end
     end
+
     if CLIENT then
         local emitter = ParticleEmitter( self:GetPos() )
 
         if not self:IsValid() or self:WaterLevel() > 2 then return end
         if not IsValid( emitter ) then return end
 
-        for i = 1, 4 do
+        for _ = 1, 4 do
             local fire = emitter:Add( GetFireParticle(), self:GetPos() + ( VectorRand() * 30 ) )
             fire:SetVelocity( VectorRand() * 500 * VectorRand() )
             fire:SetGravity( Vector( 0, 0, 2000 ) )
@@ -135,8 +143,9 @@ function ENT:Think()
             fire:SetCollide( true )
             fire:SetBounce( 0.75 )
             fire:SetNextThink( CurTime() + FrameTime() )
-            fire:SetThinkFunction( function( pa ) --particle
+            fire:SetThinkFunction( function( pa ) -- particle
                 if not pa then return end
+
                 local col1 = Color( 255, 195, 117 )
                 local col2 = Color( 189, 38, 38 )
 
@@ -159,12 +168,15 @@ function ENT:Think()
         end
 
         if self.NextDamageTick > CurTime() then return end
-
         if self:WaterLevel() > 2 then self:Remove() return end
 
         self.NextDamageTick = CurTime() + 0.25
 
-        if self.SpawnTime + self.FireTime <= CurTime() then self:Remove() return end
+        if self.SpawnTime + self.FireTime <= CurTime() then
+            self:Remove()
+
+            return
+        end
     end
 end
 
@@ -193,13 +205,15 @@ function ENT:Detonate()
 
     timer.Simple( self.FireTime - 1, function()
         if not IsValid( self ) then return end
+
         self.FireSound:ChangeVolume( 0, 1 )
-    end)
+    end )
 
     timer.Simple( self.FireTime, function()
         if not IsValid( self ) then return end
+
         self:Remove()
-    end)
+    end )
 end
 
 function ENT:Draw()
