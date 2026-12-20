@@ -32,19 +32,20 @@ GADGET.Hooks.Horde_UseActiveGadget = function ( ply )
     ply:Horde_SetGadgetCharges( ply:Horde_GetGadgetCharges() - 1 )
 end
 
+if SERVER then
+    GADGET.Hooks.Horde_OnSetGadget = function ( ply, gadget )
+        if gadget ~= "gadget_butane_can" then return end
+        if not ply.Horde_Butane_Cans then ply.Horde_Butane_Cans = {} end
+        ply:Horde_SetGadgetCharges( 3 )
+    end
 
-GADGET.Hooks.Horde_OnSetGadget = function ( ply, gadget )
-    if CLIENT or gadget ~= "gadget_butane_can" then return end
-    if not ply.Horde_Butane_Cans then ply.Horde_Butane_Cans = {} end
-    ply:Horde_SetGadgetCharges( 3 )
-end
-
-GADGET.Hooks.Horde_OnUnsetGadget = function ( ply, gadget )
-    if CLIENT or gadget ~= "gadget_butane_can" then return end
-    if ( not ply.Horde_Butane_Cans ) or table.IsEmpty( ply.Horde_Butane_Cans ) then return end
-    for _, cans in pairs( ply.Horde_Butane_Cans ) do
-        if cans:IsValid() then
-            cans:Detonate()
+    GADGET.Hooks.Horde_OnUnsetGadget = function ( ply, gadget )
+        if gadget ~= "gadget_butane_can" then return end
+        if ( not ply.Horde_Butane_Cans ) or table.IsEmpty( ply.Horde_Butane_Cans ) then return end
+        for _, cans in pairs( ply.Horde_Butane_Cans ) do
+            if cans:IsValid() then
+                cans:Detonate()
+            end
         end
     end
 end
