@@ -16,24 +16,24 @@ function ENT:Initialize()
     end
 
     timer.Simple( 2, function ()
-        if self:IsValid() then
-            self:SetTrigger( true )
-            self:UseTriggerBounds( true, 150 )
+        if not self:IsValid() then return end
 
-            local expLight = ents.Create( "light_dynamic" )
-            expLight:SetKeyValue( "brightness", "1" )
-            expLight:SetKeyValue( "distance", "200" )
-            expLight:SetLocalPos( self:GetPos() )
-            expLight:SetLocalAngles( self:GetAngles() )
-            expLight:Fire( "Color", "255 0 0" )
-            expLight:SetParent( self )
-            expLight:Spawn()
-            expLight:Activate()
-            expLight:Fire( "TurnOn", "", 0 )
-            self:DeleteOnRemove( expLight )
+        self:SetTrigger( true )
+        self:UseTriggerBounds( true, 150 )
 
-            self:EmitSound( "weapons/slam/mine_mode.wav", 100 )
-        end
+        local expLight = ents.Create( "light_dynamic" )
+        expLight:SetKeyValue( "brightness", "1" )
+        expLight:SetKeyValue( "distance", "200" )
+        expLight:SetLocalPos( self:GetPos() )
+        expLight:SetLocalAngles( self:GetAngles() )
+        expLight:Fire( "Color", "255 0 0" )
+        expLight:SetParent( self )
+        expLight:Spawn()
+        expLight:Activate()
+        expLight:Fire( "TurnOn", "", 0 )
+        self:DeleteOnRemove( expLight )
+
+        self:EmitSound( "weapons/slam/mine_mode.wav", 100 )
     end )
 
     self.Removing = false
@@ -56,6 +56,7 @@ function ENT:StartTouch( ent )
 
         timer.Simple( 1, function ()
             if not self:IsValid() then return end
+
             self:Detonate()
         end )
     end
