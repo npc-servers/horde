@@ -117,9 +117,18 @@ function ENT:Think()
                 e:Detonate()
             end
         end
-    end
 
-    if CLIENT then
+        if self:GetVelocity():LengthSqr() <= 32 then
+            self:SetMoveType( MOVETYPE_NONE )
+        end
+
+        if self.NextDamageTick > CurTime() then return end
+        if self:WaterLevel() > 2 then self:Remove() return end
+
+        self.NextDamageTick = CurTime() + 0.25
+
+        if self.SpawnTime + self.FireTime <= CurTime() then self:Remove() return end
+    else
         if not self:IsValid() or self:WaterLevel() > 2 then return end
 
         local emitter = ParticleEmitter( self:GetPos() )
@@ -173,17 +182,6 @@ function ENT:Think()
 
         emitter:Finish()
         self.Ticks = self.Ticks + 1
-    else
-        if self:GetVelocity():LengthSqr() <= 32 then
-            self:SetMoveType( MOVETYPE_NONE )
-        end
-
-        if self.NextDamageTick > CurTime() then return end
-        if self:WaterLevel() > 2 then self:Remove() return end
-
-        self.NextDamageTick = CurTime() + 0.25
-
-        if self.SpawnTime + self.FireTime <= CurTime() then self:Remove() return end
     end
 end
 
