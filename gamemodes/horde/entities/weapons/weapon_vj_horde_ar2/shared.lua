@@ -48,7 +48,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet.TracerWidth = 20
 	bullet:Spawn()
 
-	bullet.DirectDamage = 4
+	bullet.DirectDamage = 8
 
 	local phy = bullet:GetPhysicsObject()
 	if not phy:IsValid() then return end
@@ -57,7 +57,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	dir:Normalize()
 	dir = dir + VectorRand() * 0.03
 	dir:Normalize()
-	phy:ApplyForceCenter( dir * 1500 )
+	phy:ApplyForceCenter( dir * 4250 )
 end
 
 function SWEP:NPC_SecondaryFire_BeforeTimer(eneEnt, fireTime)
