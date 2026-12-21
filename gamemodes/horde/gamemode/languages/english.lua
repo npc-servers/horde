@@ -1550,7 +1550,7 @@ Triggers an explosion that deals {1} Blast damage and stuns nearby enemies.
 LANGUAGE["Gadget_gadget_projectile_launcher_blast"] = [[Projectile Launcher (Blast)]]
 LANGUAGE["Gadget_Desc_gadget_projectile_launcher_blast"] = [[
 Shoots an explosive projectile.
-Projectile deals 100 Blast damage.
+Projectile deals 500 base Blast damage.
 Generates 3 extra explosions after a short delay.
 ]]
 
