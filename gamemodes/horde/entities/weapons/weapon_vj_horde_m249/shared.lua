@@ -26,6 +26,7 @@ SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
 
 SWEP.PrimaryEffects_SpawnShells = false
+SWEP.PrimaryEffects_DynamicLightColor = Color( 225, 31, 0 )
 
 function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	if CLIENT then return end
@@ -35,6 +36,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet:SetAngles( self:GetOwner():GetAngles() )
 	bullet:SetOwner( self:GetOwner() )
 	bullet:Activate()
+	bullet.TracerColor = Color( 255, 51, 0 )
 	bullet:Spawn()
 
 	bullet.DirectDamage = 8
@@ -52,7 +54,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	dir:Normalize()
 	dir = dir + VectorRand() * 0.03
 	dir:Normalize()
-	phy:ApplyForceCenter( dir * 4000 )
+	phy:ApplyForceCenter( dir * 6000 )
 end
 
 function SWEP:CustomOnThink()
