@@ -858,7 +858,7 @@ function HORDE:GetDefaultItemsData()
     HORDE:CreateItem( "Explosive", "Resistance RPG", "weapon_rpg", 100, 0,
         "Laser-Guided rocket launcher.",
         { Demolition = true },
-        8, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, nil, { "Demolition" } )
+        2, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, nil, { "Demolition" } )
     -- HORDE:CreateItem( "Explosive", "HopperMine", "horde_hopper_mine", 2000, 5,
         -- "Combine reactive mines that explode when enemies come in proximity.\nYou can plant at most 5 reactive mines.",
         -- { Demolition = true },
