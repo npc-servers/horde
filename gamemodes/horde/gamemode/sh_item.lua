@@ -855,10 +855,10 @@ function HORDE:GetDefaultItemsData()
         "Selectable Lightweight Attack Munition.\nRMB to detonate. Attach to wall to active laser mode.\n\nA maximum of 4 SLAMs can be active at the same time.",
         { Demolition = true },
         40, 0, nil, "items/hl2/weapon_slam.png", nil, nil, { HORDE.DMG_BLAST } )
-    HORDE:CreateItem( "Explosive", "Resistance RPG", "weapon_rpg", 1500, 5,
-        "Laser-guided rocket propulsion device.",
-        { Survivor = true, Psycho = true, Demolition = true },
-        8, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
+    HORDE:CreateItem( "Explosive", "Resistance RPG", "weapon_rpg", 100, 0,
+        "Laser-Guided rocket launcher.",
+        { Demolition = true },
+        8, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, nil, { "Demolition" } )
     -- HORDE:CreateItem( "Explosive", "HopperMine", "horde_hopper_mine", 2000, 5,
         -- "Combine reactive mines that explode when enemies come in proximity.\nYou can plant at most 5 reactive mines.",
         -- { Demolition = true },
