@@ -5,7 +5,7 @@ SWEP.PrintName = "SMG1"
 SWEP.MadeForNPCsOnly = true
 SWEP.HoldType = "smg"
 
-SWEP.WorldModel = "models/weapons/w_smg1.mdl"
+SWEP.WorldModel = "models/weapons/w_smg_mp5.mdl"
 
 SWEP.NPC_NextPrimaryFire = 7.5
 SWEP.NPC_TimeUntilFireExtraTimers = { 0.15, 0.3, 0.45, 0.6, 0.75, 0.9 }
@@ -20,7 +20,7 @@ SWEP.Primary.ClipSize = 30
 SWEP.Primary.Ammo = "SMG1"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^horde/weapons/plague/smg_fire.wav"
+SWEP.Primary.Sound = "^weapons/mp5navy/mp5-1.wav"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
