@@ -171,7 +171,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 5,
     },
     [8] = {
-        name = "DEADLY VETERAN", -- VETERAN difficulty but much higher damage
+        name = "DEADLY VET", -- VETERAN difficulty but much higher damage
         damageMultiplier = 3.8,
         enemyCountMultiplier = 1.6,
         rewardMultiplier = 0.4,
