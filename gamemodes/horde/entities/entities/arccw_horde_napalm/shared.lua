@@ -86,11 +86,6 @@ function ENT:Initialize()
             self:SetCollisionGroup( COLLISION_GROUP_PASSABLE_DOOR )
         end )
     end
-    local owner = self:GetOwner()
-        self.has_burner = nil
-        if IsValid( owner ) and owner:Horde_GetGadget() == "gadget_hydrogen_burner" then
-        self.has_burner = true
-    end
 end
 
 local fired = {
@@ -143,13 +138,10 @@ function ENT:Think()
             fire:SetThinkFunction( function( pa ) --particle
                 if not pa then return end
                 local col1 = Color( 150, 120, 255 )
-                local col2 = Color( 19, 19, 19 )
-                if self.has_burner then
-                    col1 = Color( 102, 255, 255 )
-                end
-
-                local col3 = col1
+                local col2 = Color( 71, 57, 121 )
+                local col3 = Color( 19, 19, 19 )
                 local d = pa:GetLifeTime() / pa:GetDieTime()
+                
                 col3.r = Lerp( d, col1.r, col2.r )
                 col3.g = Lerp( d, col1.g, col2.g )
                 col3.b = Lerp( d, col1.b, col2.b )
