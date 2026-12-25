@@ -901,7 +901,7 @@ function HORDE:GetDefaultItemsData()
         15, -1, nil, nil, { Demolition = 5 }, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
     HORDE:CreateItem( "Explosive", "M202", "arccw_horde_m202", 3500, 10,
         "M202 Flame Assault Shoulder.\nAmerican rocket launcher designed to replace the flamethrowers used in World War II.\nRockets leave behind burning napalm on impact.",
-        { Demolition = true, Cremator = true },
+        { Demolition = true },
         20, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST, HORDE.DMG_FIRE }, { HORDE.Infusion_Quality } )
     -- HORDE:CreateItem( "Explosive", "Thermite", "arccw_horde_nade_incendiary", 1500, 1,
         -- "Generates a pool of fire after some delay.\nSets everything on fire within its effect.",
