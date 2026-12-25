@@ -1,7 +1,7 @@
 GADGET.PrintName = "Unstable Injection"
 GADGET.Description =
 [[Gives you a random effect out of the following:
-- Recover 20% health.
+- Recover 20% health. (can overheal 20% of max health)
 - Gain 1 Adrenaline/Hypertrophy stack.
 - Gain Fortify/Berserk/Haste
 - Increases Decay status buildup by 30.]]
@@ -19,10 +19,11 @@ GADGET.Hooks.Horde_UseActiveGadget = function (ply)
     if ply:Horde_GetGadget() ~= "gadget_unstable_injection" then return end
     sound.Play("horde/gadgets/injection.ogg", ply:GetPos())
 
-    local p = math.random(1,4)
+    local p = math.random(0,3)
     if p == 0 then
         sound.Play("items/medshot4.wav", ply:GetPos())
-        local healinfo = HealInfo:New({amount=ply:GetMaxHealth() * 0.2, healer=ply})
+        local healinfo = HealInfo:New({ amount = ply:GetMaxHealth() * 0.2, healer = ply })
+        healinfo:SetOverHealPercentage(0.20)
         HORDE:OnPlayerHeal(ply, healinfo)
     elseif p == 1 then
         local q = math.random(1,2)
