@@ -24,7 +24,7 @@ SWEP.Primary.ClipSize = 4
 SWEP.Primary.Ammo = "Buckshot"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^vj_weapons/hl2_shotgun/shotgun_single1.wav"
+SWEP.Primary.Sound = "^horde/weapons/plague/hev_shotgun_fire.wav"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
