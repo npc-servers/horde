@@ -72,10 +72,8 @@ end
 
 HORDE.InvalidateHordeItemCache = 1
 HORDE.CachedHordeItems = nil
-
 HORDE.GetCachedHordeItems = function()
     if HORDE.InvalidateHordeItemCache == 1 then
-      
         local tab = util.TableToJSON( HORDE.items )
         local str = util.Compress( tab )
         HORDE.CachedHordeItems = str
