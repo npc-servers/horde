@@ -20,7 +20,7 @@ SWEP.Primary.ClipSize = 15
 SWEP.Primary.Ammo = "SMG1"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^vj_weapons/glock_17/glock17_single.wav"
+SWEP.Primary.Sound = "^horde/weapons/plague/hev_smg_fire"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
