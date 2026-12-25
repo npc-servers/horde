@@ -103,6 +103,8 @@ HORDE:RegisterStatus("PaladinShieldBash", "materials/perks/paladin/shield_bash.p
 HORDE:RegisterStatus("PaladinSmite", "materials/perks/paladin/smite.png", nil, nil, true)
 HORDE:RegisterStatus("PaladinEmpowered", "materials/perks/paladin/smite.png")
 HORDE:RegisterStatus("PaladinShielding", "materials/status/paladin/faith.png")
+-- Cyborg Ninja
+HORDE:RegisterStatus( "Blade_Mode", "materials/subclasses/cyborg_ninja.png" )
 
 HORDE:RegisterStatus("Armor_Survivor", "items/armor_survivor.png")
 HORDE:RegisterStatus("Armor_Assault", "items/armor_assault.png")
