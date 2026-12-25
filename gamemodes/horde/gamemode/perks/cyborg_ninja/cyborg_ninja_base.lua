@@ -28,8 +28,6 @@ PERK.Params = {
 }
 PERK.Hooks = {}
 
-HORDE:RegisterStatus( "Blade_Mode", "materials/subclasses/cyborg_ninja.png" )
-
 -- This computes the armor regen and the armor max bonus
 PERK.Hooks.Horde_PrecomputePerkLevelBonus = function( ply )
     if SERVER then
