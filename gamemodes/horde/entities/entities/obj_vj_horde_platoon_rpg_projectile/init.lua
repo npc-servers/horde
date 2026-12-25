@@ -102,29 +102,3 @@ function ENT:DeathEffects(data, phys)
 	expLight:Fire("TurnOn", "", 0)
 	self:DeleteOnRemove(expLight)
 end
----------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:CustomOnPhysicsCollide(data, phys)
-	if self.Dead then return end
-	if not self.Owner:IsValid() then self:Remove() return end
-	self.Dead = true
-	local dmg = DamageInfo()
-	PrintTable(data)
-	local gunPos = self.Owner:GetShootPos()
-	local hitPos = data.HitPos
-
-	local x = (gunPos.x - hitPos.x)^2;
-	local y = (gunPos.y - hitPos.y)^2;
-	local z = (gunPos.z - hitPos.z)^2;
-	local distance = math.sqrt(x + y + z);
-
-	local max_distance = 2000
-	local scaled_dmg = self.RadiusDamage * 0.35 * (1 + math.min(distance, max_distance) / max_distance)
-
-	dmg:SetAttacker(self.Owner)
-	dmg:SetInflictor(self)
-	dmg:SetDamageType(self.RadiusDamageType)
-	dmg:SetDamage(scaled_dmg)
-	util.BlastDamageInfo(dmg, self:GetPos(), self.RadiusDamageRadius)
-
-	self:Remove()
-end
