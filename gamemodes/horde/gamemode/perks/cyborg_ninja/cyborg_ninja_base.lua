@@ -20,7 +20,7 @@ PERK.Icon = "materials/subclasses/cyborg_ninja.png"
 -- thats why the params are not starting at 1
 -- Shower 12/19/2026
 PERK.Params = {
-    [4] = { level = 4, max = 100, classname = "cyborg_ninja_test" },
+    [4] = { level = 4, max = 100, classname = "Cyborg Ninja" },
     [5] = { value = 5 },
     [6] = { value = 1 },
     [7] = { value = 1 },
