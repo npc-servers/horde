@@ -28,16 +28,6 @@ function ENT:Initialize()
             phys:SetMass(1)
         end
         
-        local light = ents.Create( "env_sprite" )
-            light:SetKeyValue( "model", "sprites/blueflare1.spr" )
-            light:SetKeyValue( "rendercolor", "255 165 0" )
-            light:SetPos( self:GetPos() )
-            light:SetParent( self, 0 )
-            light:SetKeyValue( "scale", "0.5" )
-            light:SetKeyValue( "rendermode", "9" )
-            light:Spawn()
-            self:DeleteOnRemove(light)
-
         self.SpawnTime = CurTime()
 
         if self.FuseTime <= 0 then
