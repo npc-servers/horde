@@ -188,7 +188,7 @@ function HORDE:GetDefaultGadgets()
     HORDE:CreateGadgetItem( "gadget_projectile_launcher_blast", 2500, 2, { Demolition = true, Warlock = true }, { Demolition = 10 }, nil, { HORDE.DMG_BLAST } )
     HORDE:CreateGadgetItem( "gadget_nitrous_propellor", 2500, 2, { Demolition = true, Warlock = true }, { Demolition = 15 } )
     HORDE:CreateGadgetItem( "gadget_ied", 3000, 3, { Demolition = true, Warlock = true }, { Demolition = 20 }, nil, { HORDE.DMG_BLAST } )
-    HORDE:CreateGadgetItem( "gadget_nuke", 3000, 4, { Demolition = true, Warlock = true }, { Demolition = 25 }, nil, { HORDE.DMG_BLAST } )
+    HORDE:CreateGadgetItem( "gadget_nuke", 4000, 4, { Demolition = true, Warlock = true }, { Demolition = 25 }, nil, { HORDE.DMG_BLAST } )
 
     -- Ghost --
     HORDE:CreateGadgetItem( "gadget_optical_camouflage", 2500, 1, { Ghost = true, Gunslinger = true }, { Ghost = 5 } )
@@ -571,7 +571,7 @@ function HORDE:GetDefaultItemsData()
         8, -1, nil, nil, { Survivor = 2 }, nil, { HORDE.DMG_BALLISTIC } )
     HORDE:CreateItem( "SMG", "Nailgun", "arccw_horde_nailgun", 1750, 4,
         "DutyTool pneumatic nailgun.\nUses projectiles instead of bullets.\nHeadshots deal 300% damage, much like the Crossbow.",
-        { Prototype = true, Assault = true, SpecOps = true, Reverend = true, Engineer = true, Berserker = true, ["Cyborg Ninja"] = true },
+        { Prototype = true, Assault = true, SpecOps = true, Reverend = true, Engineer = true, Berserker = true },
         8, -1, nil, "arccw/weaponicons/arccw_bocw_nailgun", nil, nil, { HORDE.DMG_SLASH } )
     HORDE:CreateItem( "SMG", "PP Bizon", "arccw_horde_bizon", 2000, 5,
         "PP-19 Bizon.\nOffers a high-capacity magazine that reloads quickly.",
@@ -632,7 +632,7 @@ function HORDE:GetDefaultItemsData()
         15, -1, nil, nil, { Warden = 1, Cremator = 1 }, nil, { HORDE.DMG_FIRE }, { HORDE.Infusion_Quality, HORDE.Infusion_Impaling } )
     HORDE:CreateItem( "Shotgun", "Impaler", "arccw_horde_nailshot", 2750, 5,
         "Heavily modified Pneumatic Nailgun.\nFires nails in a shotgun style pattern.",
-        { Prototype = true, Assault = true, SpecOps = true, Reverend = true, Engineer = true, ["Cyborg Ninja"] = true, Warden = true, Overlord = true },
+        { Prototype = true, Assault = true, SpecOps = true, Reverend = true, Engineer = true, Warden = true, Overlord = true },
         15, -1, nil, "arccw/weaponicons/arccw_kf1vlad", nil, nil, { HORDE.DMG_SLASH } )
     HORDE:CreateItem( "Shotgun", "Double Barrel", "arccw_horde_doublebarrel", 2250, 5,
         "Double Barrel Shotgun.\nDevastating power at close range.",
@@ -855,10 +855,10 @@ function HORDE:GetDefaultItemsData()
         "Selectable Lightweight Attack Munition.\nRMB to detonate. Attach to wall to active laser mode.\n\nA maximum of 4 SLAMs can be active at the same time.",
         { Demolition = true },
         40, 0, nil, "items/hl2/weapon_slam.png", nil, nil, { HORDE.DMG_BLAST } )
-    HORDE:CreateItem( "Explosive", "Resistance RPG", "weapon_rpg", 1500, 5,
-        "Laser-guided rocket propulsion device.",
-        { Survivor = true, Psycho = true, Demolition = true },
-        8, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
+    HORDE:CreateItem( "Explosive", "Resistance RPG", "weapon_rpg", 100, 0,
+        "Laser-Guided rocket launcher.",
+        { Demolition = true },
+        2, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, nil, { "Demolition" } )
     -- HORDE:CreateItem( "Explosive", "HopperMine", "horde_hopper_mine", 2000, 5,
         -- "Combine reactive mines that explode when enemies come in proximity.\nYou can plant at most 5 reactive mines.",
         -- { Demolition = true },
@@ -900,9 +900,9 @@ function HORDE:GetDefaultItemsData()
         { Demolition = true },
         15, -1, nil, nil, { Demolition = 5 }, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
     HORDE:CreateItem( "Explosive", "M202", "arccw_horde_m202", 3500, 10,
-        "M202 Flame Assault Shoulder.\nAmerican rocket launcher designed to replace the flamethrowers used in World War II.",
+        "M202 Flame Assault Shoulder.\nAmerican rocket launcher designed to replace the flamethrowers used in World War II.\nRockets leave behind burning napalm on impact.",
         { Demolition = true },
-        20, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST }, { HORDE.Infusion_Quality } )
+        20, -1, nil, nil, nil, nil, { HORDE.DMG_BLAST, HORDE.DMG_FIRE }, { HORDE.Infusion_Quality } )
     -- HORDE:CreateItem( "Explosive", "Thermite", "arccw_horde_nade_incendiary", 1500, 1,
         -- "Generates a pool of fire after some delay.\nSets everything on fire within its effect.",
         -- { Cremator = true },

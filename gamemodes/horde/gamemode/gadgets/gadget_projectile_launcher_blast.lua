@@ -1,5 +1,5 @@
 GADGET.PrintName = "Projectile Launcher (Blast)"
-GADGET.Description = "Shoots an explosive projectile.\nProjectile deals 100 Blast damage.\nGenerates 3 extra explosions after a short delay."
+GADGET.Description = "Shoots an explosive projectile.\nProjectile deals 500 base Blast damage.\nGenerates 3 extra explosions after a short delay."
 GADGET.Icon = "items/gadgets/projectile_launcher_blast.png"
 GADGET.Duration = 0
 GADGET.Cooldown = 10
@@ -28,8 +28,8 @@ GADGET.Hooks.Horde_UseActiveGadget = function (ply)
     rocket.Owner = ply
     rocket.Inflictor = rocket
 
-    rocket.Damage = 100
-    rocket.BlastRadius = 150
+    rocket.Damage = 500
+    rocket.BlastRadius = 350
 
     local RealVelocity = (ply:GetAbsVelocity() or Vector(0, 0, 0)) + ang:Forward() * vel / 0.0254
     rocket.CurVel = RealVelocity -- for non-physical projectiles that move themselves
@@ -46,5 +46,5 @@ GADGET.Hooks.Horde_UseActiveGadget = function (ply)
         rocket:Launch()
     end
 
-    sound.Play("weapons/physcannon/superphys_launch1.wav", ply:GetPos())
+    sound.Play("weapons/mortar/mortar_fire1.wav", ply:GetPos())
 end

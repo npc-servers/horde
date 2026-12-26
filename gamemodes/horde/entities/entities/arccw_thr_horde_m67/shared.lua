@@ -89,9 +89,9 @@ function ENT:Detonate(impact)
         end
 
         if impact then
-            util.BlastDamage(self, attacker, self:GetPos(), 200, 280)
+            util.BlastDamage(self, attacker, self:GetPos(), 240, 438)
         else
-            util.BlastDamage(self, attacker, self:GetPos(), 200, 225)
+            util.BlastDamage(self, attacker, self:GetPos(), 240, 350)
         end
 
         self:Remove()

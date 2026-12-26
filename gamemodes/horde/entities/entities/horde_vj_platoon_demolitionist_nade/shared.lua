@@ -27,7 +27,7 @@ function ENT:Initialize()
             phys:SetBuoyancyRatio(0)
             phys:SetMass(1)
         end
-
+        
         self.SpawnTime = CurTime()
 
         if self.FuseTime <= 0 then

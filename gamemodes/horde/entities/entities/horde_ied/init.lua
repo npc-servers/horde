@@ -4,7 +4,7 @@ include( "shared.lua" )
 ENT.CleanupPriority = 2
 
 function ENT:Initialize()
-    self:SetModel( "models/weapons/w_slam.mdl" )
+    self:SetModel( "models/weapons/w_c4_planted.mdl" )
     self:PhysicsInit( SOLID_VPHYSICS )
     self:SetMoveType( MOVETYPE_VPHYSICS )
     self:SetCollisionGroup( COLLISION_GROUP_WORLD )
@@ -61,7 +61,7 @@ function ENT:Detonate()
     for _, e in pairs( ents.FindInSphere( self:GetPos(), 200 ) ) do
         if e:IsNPC() and ( not e:GetNWEntity( "HordeOwner" ):IsValid() ) then
             local dmg = DamageInfo()
-            dmg:SetDamage( 350 )
+            dmg:SetDamage( 1350 )
             dmg:SetDamageType( DMG_BLAST )
             dmg:SetAttacker( self.Horde_Owner )
             dmg:SetInflictor( self )
