@@ -5,10 +5,10 @@ SWEP.PrintName = "H.E.V. SMG"
 SWEP.MadeForNPCsOnly = true
 SWEP.HoldType = "smg"
 
-SWEP.WorldModel = "models/weapons/w_smg1.mdl"
+SWEP.WorldModel = "models/weapons/w_smg_mac10.mdl"
 
 SWEP.NPC_NextPrimaryFire = 5
-SWEP.NPC_TimeUntilFireExtraTimers = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 }
+SWEP.NPC_TimeUntilFireExtraTimers = { 0.1, 0.2, 0.3 }
 SWEP.NPC_CanBePickedUp = false
 
 SWEP.NPC_ReloadSound = { "vj_weapons/reload_rifle.wav" }
@@ -20,7 +20,7 @@ SWEP.Primary.ClipSize = 15
 SWEP.Primary.Ammo = "SMG1"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^horde/weapons/plague/smg_fire.wav"
+SWEP.Primary.Sound = "^horde/weapons/plague/hev_smg_fire"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
@@ -35,6 +35,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet:SetAngles( self:GetOwner():GetAngles() )
 	bullet:SetOwner( self:GetOwner() )
 	bullet:Activate()
+	bullet.TracerColor = Color( 0, 255, 0 )
 	bullet:Spawn()
 
 	bullet.DirectDamage = 3

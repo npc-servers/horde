@@ -5,7 +5,7 @@ SWEP.PrintName = "H.E.V. Shotgun"
 SWEP.MadeForNPCsOnly = true
 SWEP.HoldType = "shotgun"
 
-SWEP.WorldModel = "models/weapons/w_shotgun.mdl"
+SWEP.WorldModel = "models/weapons/w_shot_m3super90.mdl"
 
 SWEP.NPC_NextPrimaryFire = 5
 SWEP.NPC_CanBePickedUp = false
@@ -24,7 +24,7 @@ SWEP.Primary.ClipSize = 4
 SWEP.Primary.Ammo = "Buckshot"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^horde/weapons/plague/shotgun_fire.wav"
+SWEP.Primary.Sound = "^horde/weapons/plague/hev_shotgun_fire.wav"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
@@ -40,6 +40,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 		bullet:SetAngles( self:GetOwner():GetAngles() )
 		bullet:SetOwner( self:GetOwner() )
 		bullet:Activate()
+		bullet.TracerColor = Color( 0, 255, 0 )
 		bullet:Spawn()
 
 		bullet.DirectDamage = 1
