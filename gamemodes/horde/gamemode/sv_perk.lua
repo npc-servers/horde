@@ -60,6 +60,10 @@ net.Receive("Horde_PerkChoice", function(len, ply)
     if GetConVar("horde_enable_perk"):GetInt() ~= 1 then return end
     local class = net.ReadString()
     local subclass = HORDE.subclasses[class]
+    if not subclass then
+        ErrorNoHalt("[Horde] Ignoring perk choice for unknown subclass '" .. tostring(class) .. "'.\n")
+        return
+    end
     local subclass_name = subclass.PrintName
     local perks
     if subclass.ParentClass then
