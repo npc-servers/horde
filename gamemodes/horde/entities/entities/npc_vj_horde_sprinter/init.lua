@@ -27,67 +27,48 @@ ENT.SoundTbl_FootStep = {
 	")zsszombie/foot4.wav"
 }
 ENT.SoundTbl_Idle = {
-	")zsszombie/zombie_idle1.wav",
-	")zsszombie/zombie_idle2.wav",
-	")zsszombie/zombie_idle3.wav",
-	")zsszombie/zombie_idle4.wav",
-	")zsszombie/zombie_idle5.wav",
-	")zsszombie/zombie_idle6.wav"
+	"vj_horde/sprinter/idle1.wav",
+	"vj_horde/sprinter/idle2.wav",
+	"vj_horde/sprinter/idle3.wav",
+	"vj_horde/sprinter/idle4.wav",
+	"vj_horde/sprinter/idle5.wav",
+	"vj_horde/sprinter/idle6.wav",
+	"vj_horde/sprinter/idle7.wav",
+	"vj_horde/sprinter/idle8.wav"
 }
 ENT.SoundTbl_Alert = {
-	")zsszombie/zombie_alert1.wav",
-	")zsszombie/zombie_alert2.wav",
-	")zsszombie/zombie_alert3.wav",
-	")zsszombie/zombie_alert4.wav"
+	"vj_horde/sprinter/alert1.wav",
+	"vj_horde/sprinter/alert2.wav",
+	"vj_horde/sprinter/alert3.wav"
+}
+ENT.SoundTbl_BeforeMeleeAttack = {
+	"vj_horde/sprinter/attack1.wav",
+	"vj_horde/sprinter/attack2.wav"
 }
 ENT.SoundTbl_MeleeAttack = {
-	")zsszombie/zombie_attack_1.wav",
-	")zsszombie/zombie_attack_2.wav",
-	")zsszombie/zombie_attack_3.wav",
-	")zsszombie/zombie_attack_4.wav",
-	")zsszombie/zombie_attack_5.wav",
-	")zsszombie/zombie_attack_6.wav"
+	"npc/zombie/claw_strike1.wav",
+	"npc/zombie/claw_strike2.wav",
+	"npc/zombie/claw_strike3.wav"
 }
 ENT.SoundTbl_MeleeAttackMiss = {
-	")zsszombie/miss1.wav",
-	")zsszombie/miss2.wav",
-	")zsszombie/miss3.wav",
-	")zsszombie/miss4.wav"
-}
-ENT.SoundTbl_AllyDeath = {
-	"^horde/zombie_announce1.wav",
-	"^horde/zombie_announce2.wav",
-	"^horde/zombie_announce3.wav",
-	"^horde/zombie_announce4.wav",
-	"^horde/zombie_announce5.wav",
-	"^horde/zombie_announce6.wav",
-	"^horde/zombie_announce7.wav"
+	"zsszombie/miss1.wav",
+	"zsszombie/miss2.wav",
+	"zsszombie/miss3.wav",
+	"zsszombie/miss4.wav"
 }
 ENT.SoundTbl_Pain = {
-	")zsszombie/zombie_pain1.wav",
-	")zsszombie/zombie_pain2.wav",
-	")zsszombie/zombie_pain3.wav",
-	")zsszombie/zombie_pain4.wav",
-	")zsszombie/zombie_pain5.wav",
-	")zsszombie/zombie_pain6.wav",
-	")zsszombie/zombie_pain7.wav",
-	")zsszombie/zombie_pain8.wav"
+	"vj_horde/sprinter/pain1.wav",
+	"vj_horde/sprinter/pain2.wav",
+	"vj_horde/sprinter/pain3.wav",
+	"vj_horde/sprinter/pain4.wav",
+	"vj_horde/sprinter/pain5.wav",
+	"vj_horde/sprinter/pain6.wav"
 }
 ENT.SoundTbl_Death = {
-	")zsszombie/zombie_die1.wav",
-	")zsszombie/zombie_die2.wav",
-	")zsszombie/zombie_die3.wav",
-	")zsszombie/zombie_die4.wav",
-	")zsszombie/zombie_die5.wav",
-	")zsszombie/zombie_die6.wav"
+	"vj_horde/sprinter/die1.wav",
+	"vj_horde/sprinter/die2.wav"
 }
 
-ENT.NextSoundTime_AllyDeath = VJ_Set( 4, 11 )
-
 ENT.FootStepSoundLevel = 65
-ENT.AllyDeathSoundLevel = 140
 
-ENT.GeneralSoundPitch1 = 60
-ENT.GeneralSoundPitch2 = 60
-ENT.MeleeAttackSoundPitch = VJ_Set( 100, 100 )
-ENT.AllyDeathSoundPitch = VJ_Set( 90, 110 )
+ENT.GeneralSoundPitch1 = 100
