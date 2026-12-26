@@ -153,6 +153,28 @@ function scoreboard:show()
 	end
 
 	local offset = 25
+
+	local settingsButton = vgui.Create( "DButton" )
+	scoreboard.SettingsButton = settingsButton
+	settingsButton:SetText( "Settings" )
+	settingsButton:SetSize( 200, 40 )
+	settingsButton:SetPos( 5, ScrH() / 2 + offset )
+	settingsButton:SetTextColor( Color( 255, 255, 255 ) )
+
+	function settingsButton:DoClick()
+		HORDE:OpenSettings()
+	end
+
+	function settingsButton:Paint( w, h )
+		if self:IsHovered() then
+			draw_RoundedBox( 8, 0, 0, w, h, Color( 30, 30, 30, 255 ) )
+		else
+			draw_RoundedBox( 8, 0, 0, w, h, Color( 40, 40, 40, 255 ) )
+		end
+	end
+
+	offset = offset + 50
+
 	if outfitter and outfitter.GUIOpen then
 		local outfitterButton = vgui.Create( "DButton" )
 		scoreboard.OutfitterButton = outfitterButton
@@ -257,6 +279,10 @@ function scoreboard:show()
 		title:Remove()
 		if IsValid(self.ThirdPerson) then
 			self.ThirdPerson:Remove()
+		end
+
+		if IsValid(self.SettingsButton) then
+			self.SettingsButton:Remove()
 		end
 
 		if IsValid(self.OutfitterButton) then
