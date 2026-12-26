@@ -27,28 +27,28 @@ ENT.SoundTbl_FootStep = {
 	")zsszombie/foot4.wav"
 }
 ENT.SoundTbl_Idle = {
-	"vj_horde/sprinter/idle1.wav",
-	"vj_horde/sprinter/idle2.wav",
-	"vj_horde/sprinter/idle3.wav",
-	"vj_horde/sprinter/idle4.wav",
-	"vj_horde/sprinter/idle5.wav",
-	"vj_horde/sprinter/idle6.wav",
-	"vj_horde/sprinter/idle7.wav",
-	"vj_horde/sprinter/idle8.wav"
+	")vj_horde/sprinter/idle1.wav",
+	")vj_horde/sprinter/idle2.wav",
+	")vj_horde/sprinter/idle3.wav",
+	")vj_horde/sprinter/idle4.wav",
+	")vj_horde/sprinter/idle5.wav",
+	")vj_horde/sprinter/idle6.wav",
+	")vj_horde/sprinter/idle7.wav",
+	")vj_horde/sprinter/idle8.wav"
 }
 ENT.SoundTbl_Alert = {
-	"vj_horde/sprinter/alert1.wav",
-	"vj_horde/sprinter/alert2.wav",
-	"vj_horde/sprinter/alert3.wav"
+	")vj_horde/sprinter/alert1.wav",
+	")vj_horde/sprinter/alert2.wav",
+	")vj_horde/sprinter/alert3.wav"
 }
 ENT.SoundTbl_BeforeMeleeAttack = {
-	"vj_horde/sprinter/attack1.wav",
-	"vj_horde/sprinter/attack2.wav"
+	")vj_horde/sprinter/attack1.wav",
+	")vj_horde/sprinter/attack2.wav"
 }
 ENT.SoundTbl_MeleeAttack = {
-	"npc/zombie/claw_strike1.wav",
-	"npc/zombie/claw_strike2.wav",
-	"npc/zombie/claw_strike3.wav"
+	")npc/zombie/claw_strike1.wav",
+	")npc/zombie/claw_strike2.wav",
+	")npc/zombie/claw_strike3.wav"
 }
 ENT.SoundTbl_MeleeAttackMiss = {
 	"zsszombie/miss1.wav",
@@ -57,16 +57,16 @@ ENT.SoundTbl_MeleeAttackMiss = {
 	"zsszombie/miss4.wav"
 }
 ENT.SoundTbl_Pain = {
-	"vj_horde/sprinter/pain1.wav",
-	"vj_horde/sprinter/pain2.wav",
-	"vj_horde/sprinter/pain3.wav",
-	"vj_horde/sprinter/pain4.wav",
-	"vj_horde/sprinter/pain5.wav",
-	"vj_horde/sprinter/pain6.wav"
+	")vj_horde/sprinter/pain1.wav",
+	")vj_horde/sprinter/pain2.wav",
+	")vj_horde/sprinter/pain3.wav",
+	")vj_horde/sprinter/pain4.wav",
+	")vj_horde/sprinter/pain5.wav",
+	")vj_horde/sprinter/pain6.wav"
 }
 ENT.SoundTbl_Death = {
-	"vj_horde/sprinter/die1.wav",
-	"vj_horde/sprinter/die2.wav"
+	")vj_horde/sprinter/die1.wav",
+	")vj_horde/sprinter/die2.wav"
 }
 
 ENT.FootStepSoundLevel = 65

@@ -63,17 +63,6 @@ ENT.CanInvestigate = false
 
 -- ====== Sound File Paths ====== --
 -- Leave blank if you don't want any sounds to play
-function ENT:CustomOnTakeDamage_BeforeDamage(dmginfo, hitgroup)
-	local effectdata = EffectData()
-	effectdata:SetOrigin(dmginfo:GetDamagePosition())
-
-	if hitgroup ~= HITGROUP_HEAD and dmginfo:GetDamageType() and not dmginfo:IsDamageType(DMG_DIRECT) then
-		dmginfo:ScaleDamage(0.54)
-		util.Effect("StunstickImpact", effectdata)
-		VJ_EmitSound(self, self.armor, 75, 100)
-		VJ_EmitSound(self, self.armorimpact, 90, 100)
-	end
-end
 
 function ENT:CustomOnFlinch_BeforeFlinch(dmginfo, hitgroup)
 	if hitgroup == HITGROUP_LEFTLEG then
@@ -146,6 +135,12 @@ ENT.SoundTbl_FootStep = {
 	"npc/zombie/foot3.wav"
 }
 ENT.SoundTbl_Idle = {
+	"vj_horde/hev_zombie/idle1.wav",
+	"vj_horde/hev_zombie/idle2.wav",
+	"vj_horde/hev_zombie/idle3.wav",
+	"vj_horde/hev_zombie/idle4.wav"
+}
+ENT.SoundTbl_CombatIdle = {
 	"vj_horde/hev_zombie/idle1.wav",
 	"vj_horde/hev_zombie/idle2.wav",
 	"vj_horde/hev_zombie/idle3.wav",
