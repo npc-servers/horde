@@ -51,7 +51,7 @@ ENT.RadiusDamage = 50 -- How much damage should it deal? Remember this is a radi
 ENT.RadiusDamageUseRealisticRadius = true -- Should the damage decrease the farther away the enemy is from the position that the projectile hit?
 ENT.RadiusDamageType = DMG_BLAST -- Damage type
 ENT.RadiusDamageForce = 90 -- Put the force amount it should apply | false = Don't apply any force
-ENT.DecalTbl_DeathDecals = {"Scorch"}
+ENT.CollisionDecal = {"Scorch"}
 ENT.SoundTbl_Idle = {"weapons/rpg/rocket1.wav"}
 ENT.SoundTbl_OnCollide = {"ambient/explosions/explode_8.wav"}
 ---------------------------------------------------------------------------------------------------------------------------------------------

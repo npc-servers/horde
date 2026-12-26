@@ -38,7 +38,7 @@ ENT.Idle2Sd = {"npc/manhack/mh_blade_loop1.wav"}
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Initialize()
 	if self:GetModel() == "models/error.mdl" then
-	self:SetModel(Model(VJ_PICK(self.Model))) end
+	self:SetModel(Model(VJ.PICK(self.Model))) end
 	self:PhysicsInit(SOLID_VPHYSICS)
 	self:SetMoveType(MOVETYPE_VPHYSICS)
 	self:SetSolid(SOLID_VPHYSICS)
@@ -46,8 +46,8 @@ function ENT:Initialize()
 	//self:SetCollisionGroup(COLLISION_GROUP_NONE)
 	self:SetUseType(SIMPLE_USE)
 	self:SetHealth(self.StartHealth)
-	self.idlesd = VJ_CreateSound(self, self.IdleSd, 75, 100)
-	self.idle2sd = VJ_CreateSound(self, self.Idle2Sd, 75, 100)
+	self.idlesd = VJ.CreateSound(self, self.IdleSd, 75, 100)
+	self.idle2sd = VJ.CreateSound(self, self.Idle2Sd, 75, 100)
 	self:SetBodygroup(1,1)
 	self:ResetSequence("deploy")
 	self:SetBodygroup(2,1)
@@ -133,8 +133,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnRemove()
 	self:StopParticles()
-	VJ_STOPSOUND(self.idle2sd)
-	VJ_STOPSOUND(self.idlesd)
+	VJ.STOPSOUND(self.idle2sd)
+	VJ.STOPSOUND(self.idlesd)
 	if IsValid(self.Owner) && self.Owner.hasmanhack == true then
 	self.Owner.hasmanhack = false
 	self.Owner.canhavemanhack = false

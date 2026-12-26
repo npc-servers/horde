@@ -157,7 +157,7 @@ end
 
 function ENT:DoEntityRelationshipCheck()
     if self.Behavior == VJ_BEHAVIOR_PASSIVE_NATURE then return false end
-	local posEnemies = self.CurrentPossibleEnemies
+	local posEnemies = self.RelationshipEnts
 	if posEnemies == nil then return false end
 	self.ReachableEnemyCount = 0
 	local eneSeen = false
@@ -295,7 +295,7 @@ function ENT:DoEntityRelationshipCheck()
 					if /*self:Disposition(v) == D_LI &&*/ (self:VJ_GetNearestPointToEntityDistance(v) < dist) && v:GetVelocity():Length() > 0 && v:GetMoveType() != MOVETYPE_NOCLIP then
 						self.NextFollowPlayerT = CurTime() + 2
 						self:PlaySoundSystem("MoveOutOfPlayersWay")
-						self:SetMovementActivity(VJ_PICK(self.AnimTbl_Run))
+						self:SetMovementActivity(VJ.PICK(self.AnimTbl_Run))
 						local vsched = ai_vj_schedule.New("vj_move_away")
 						vsched:EngTask("TASK_MOVE_AWAY_PATH", 120)
 						vsched:EngTask("TASK_RUN_PATH", 0)
@@ -328,43 +328,43 @@ function ENT:DoEntityRelationshipCheck()
 end
 
 local finishAttack = {
-	[VJ_ATTACK_MELEE] = function(self, skipStopAttacks)
+	[VJ.ATTACK_TYPE_MELEE] = function(self, skipStopAttacks)
 		if skipStopAttacks != true then
-			timer.Create("timer_melee_finished"..self:EntIndex(), self:DecideAttackTimer(self.NextAnyAttackTime_Melee, self.NextAnyAttackTime_Melee_DoRand, self.TimeUntilMeleeAttackDamage, self.CurrentAttackAnimationDuration), 1, function()
+			timer.Create("timer_melee_finished"..self:EntIndex(), self:GetAttackTimer((self.NextAnyAttackTime_Melee_DoRand and !istable(self.NextAnyAttackTime_Melee) and VJ.SET(self.NextAnyAttackTime_Melee or 0, self.NextAnyAttackTime_Melee_DoRand) or self.NextAnyAttackTime_Melee), self.TimeUntilMeleeAttackDamage, self.AttackAnimDuration or 0), 1, function()
 				self:StopAttacks()
 				self:DoChaseAnimation()
 			end)
 		end
-		timer.Create("timer_melee_finished_abletomelee"..self:EntIndex(), self:DecideAttackTimer(self.NextMeleeAttackTime, self.NextMeleeAttackTime_DoRand), 1, function()
+		timer.Create("timer_melee_finished_abletomelee"..self:EntIndex(), self:GetAttackTimer((self.NextMeleeAttackTime_DoRand and !istable(self.NextMeleeAttackTime) and VJ.SET(self.NextMeleeAttackTime or 0, self.NextMeleeAttackTime_DoRand) or self.NextMeleeAttackTime)), 1, function()
 			self.IsAbleToMeleeAttack = true
 		end)
 	end,
-	[VJ_ATTACK_RANGE] = function(self, skipStopAttacks)
+	[VJ.ATTACK_TYPE_RANGE] = function(self, skipStopAttacks)
 		if skipStopAttacks != true then
-			timer.Create("timer_range_finished"..self:EntIndex(), self:DecideAttackTimer(self.NextAnyAttackTime_Range, self.NextAnyAttackTime_Range_DoRand, self.TimeUntilRangeAttackProjectileRelease, self.CurrentAttackAnimationDuration), 1, function()
+			timer.Create("timer_range_finished"..self:EntIndex(), self:GetAttackTimer((self.NextAnyAttackTime_Range_DoRand and !istable(self.NextAnyAttackTime_Range) and VJ.SET(self.NextAnyAttackTime_Range or 0, self.NextAnyAttackTime_Range_DoRand) or self.NextAnyAttackTime_Range), self.TimeUntilRangeAttackProjectileRelease, self.AttackAnimDuration or 0), 1, function()
 				self:StopAttacks()
 				self:DoChaseAnimation()
 			end)
 		end
-		timer.Create("timer_range_finished_abletorange"..self:EntIndex(), self:DecideAttackTimer(self.NextRangeAttackTime, self.NextRangeAttackTime_DoRand), 1, function()
+		timer.Create("timer_range_finished_abletorange"..self:EntIndex(), self:GetAttackTimer((self.NextRangeAttackTime_DoRand and !istable(self.NextRangeAttackTime) and VJ.SET(self.NextRangeAttackTime or 0, self.NextRangeAttackTime_DoRand) or self.NextRangeAttackTime)), 1, function()
 			self.IsAbleToRangeAttack = true
 		end)
 	end,
-	[VJ_ATTACK_LEAP] = function(self, skipStopAttacks)
+	[VJ.ATTACK_TYPE_LEAP] = function(self, skipStopAttacks)
 		if skipStopAttacks != true then
-			timer.Create("timer_leap_finished"..self:EntIndex(), self:DecideAttackTimer(self.NextAnyAttackTime_Leap, self.NextAnyAttackTime_Leap_DoRand, self.TimeUntilLeapAttackDamage, self.CurrentAttackAnimationDuration), 1, function()
+			timer.Create("timer_leap_finished"..self:EntIndex(), self:GetAttackTimer((self.NextAnyAttackTime_Leap_DoRand and !istable(self.NextAnyAttackTime_Leap) and VJ.SET(self.NextAnyAttackTime_Leap or 0, self.NextAnyAttackTime_Leap_DoRand) or self.NextAnyAttackTime_Leap), self.TimeUntilLeapAttackDamage, self.AttackAnimDuration or 0), 1, function()
 				self:StopAttacks()
 				self:DoChaseAnimation()
 			end)
 		end
-		timer.Create("timer_leap_finished_abletoleap"..self:EntIndex(), self:DecideAttackTimer(self.NextLeapAttackTime, self.NextLeapAttackTime_DoRand), 1, function()
+		timer.Create("timer_leap_finished_abletoleap"..self:EntIndex(), self:GetAttackTimer((self.NextLeapAttackTime_DoRand and !istable(self.NextLeapAttackTime) and VJ.SET(self.NextLeapAttackTime or 0, self.NextLeapAttackTime_DoRand) or self.NextLeapAttackTime)), 1, function()
 			self.IsAbleToLeapAttack = true
 		end)
 	end
 }
 
 function ENT:MeleeAttackCode(isPropAttack, attackDist, customEnt)
-	if self.Dead == true or self.vACT_StopAttacks == true or self.Flinching == true or (self.StopMeleeAttackAfterFirstHit == true && self.AlreadyDoneMeleeAttackFirstHit == true) then return end
+	if self.Dead == true or self.PauseAttacks == true or self.Flinching == true or (self.StopMeleeAttackAfterFirstHit == true && self.AlreadyDoneMeleeAttackFirstHit == true) then return end
 	isPropAttack = isPropAttack or self.MeleeAttack_DoingPropAttack -- Is this a prop attack?
 	attackDist = attackDist or self.MeleeAttackDamageDistance -- How far should the attack go?
 	local curEnemy = customEnt or self:GetEnemy()
@@ -404,15 +404,15 @@ function ENT:MeleeAttackCode(isPropAttack, attackDist, customEnt)
 			end
 		end
 	end
-	if self.AttackStatus < VJ_ATTACK_STATUS_EXECUTED then
-		self.AttackStatus = VJ_ATTACK_STATUS_EXECUTED
+	if self.AttackState < VJ.ATTACK_STATE_EXECUTED then
+		self.AttackState = VJ.ATTACK_STATE_EXECUTED
 		if self.TimeUntilMeleeAttackDamage != false then
-			finishAttack[VJ_ATTACK_MELEE](self)
+			finishAttack[VJ.ATTACK_TYPE_MELEE](self)
 		end
 	end
 	if hitRegistered == true then
 		self:PlaySoundSystem("MeleeAttack")
-		self.AttackStatus = VJ_ATTACK_STATUS_EXECUTED_HIT
+		self.AttackState = VJ.ATTACK_STATE_EXECUTED_HIT
 	else
 		self:CustomOnMeleeAttack_Miss()
 		-- !!!!!!!!!!!!!! DO NOT USE THESE !!!!!!!!!!!!!! [Backwards Compatibility!]

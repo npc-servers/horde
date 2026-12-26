@@ -18,7 +18,7 @@ ENT.RadiusDamageForce = 200 -- Put the force amount it should apply | false = Do
 ENT.RadiusDamageForce_Up = false -- How much up force should it have? | false = Let the base automatically decide the force using RadiusDamageForce value
 ENT.RadiusDamageDisableVisibilityCheck = false -- Should it disable the visibility check? | true = Disables the visibility check
     -----------------------------------------------------
-ENT.DecalTbl_DeathDecals = {"VJ_AcidSlime1"}
+ENT.CollisionDecal = {"VJ_AcidSlime1"}
 ENT.SoundTbl_Idle = {"vj_acid/acid_idle1.wav"}
 ENT.SoundTbl_OnCollide = {"vj_acid/acid_splat.wav"}
 ---------------------------------------------------------------------------------------------------------------------------------------------

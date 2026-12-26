@@ -125,7 +125,7 @@ function ENT:CustomOnThink_AIEnabled()
 		end
 		if self.MiniBoss2 and IsValid(self.MiniBoss2) then
 			self.MiniBoss2.Critical = true
-			self.AnimationPlaybackRate = 1.25
+			self.AnimPlaybackRate = 1.25
 		end
 		if self.MiniBoss3 and IsValid(self.MiniBoss3) then
 			self.MiniBoss3.Critical = true

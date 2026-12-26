@@ -38,7 +38,7 @@ ENT.DoesDirectDamage = false -- Should it do a direct damage when it hits someth
 ENT.DirectDamage = 0 -- How much damage should it do when it hits something
 ENT.DirectDamageType = DMG_BLAST -- Damage type
 --ENT.CollideCodeWithoutRemoving = true -- If RemoveOnHit is set to false, you can still make the projectile deal damage, place a decal, etc.
-ENT.DecalTbl_DeathDecals = {"Scorch"}
+ENT.CollisionDecal = {"Scorch"}
 ENT.SoundTbl_Idle = {"weapons/physcannon/energy_sing_loop4.wav"}
 ENT.SoundTbl_OnCollide = {"weapons/physcannon/energy_bounce1.wav","weapons/physcannon/energy_bounce2.wav"}
 
@@ -175,7 +175,7 @@ end
 local sdHit = {"weapons/physcannon/energy_disintegrate4.wav", "weapons/physcannon/energy_disintegrate5.wav"}
 --
 function ENT:CustomOnDoDamage_Direct(data, phys, hitEnt)
-	VJ_CreateSound(hitEnt, VJ_PICK(sdHit), 80)
+	VJ.CreateSound(hitEnt, VJ.PICK(sdHit), 80)
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 local color1 = Color(255, 255, 225, 32)

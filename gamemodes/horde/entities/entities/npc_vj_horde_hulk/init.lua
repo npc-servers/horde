@@ -76,7 +76,7 @@ ENT.Critical = false
 function ENT:CustomOnTakeDamage_AfterDamage(dmginfo, hitgroup)
     if not self.Critical and self:Health() < self:GetMaxHealth() / 2 then
         self.Critical = true
-        self.AnimationPlaybackRate = 1.5
+        self.AnimPlaybackRate = 1.5
         self:SetColor(Color(255,0,0))
         self:SetRenderMode(RENDERMODE_TRANSCOLOR)
     end

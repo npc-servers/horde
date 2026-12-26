@@ -146,10 +146,10 @@ function ENT:CustomOnPhysicsCollide(data, phys)
             end)
         end
     end
-	self:OnCollideSoundCode()
-	if self.PaintDecalOnDeath == true && VJ_PICK(self.DecalTbl_DeathDecals) != false && self.AlreadyPaintedDeathDecal == false then
+	self:PlaySound("OnCollide")
+	if self.PaintDecalOnDeath == true && VJ.PICK(self.CollisionDecal) != false && self.AlreadyPaintedDeathDecal == false then
 		self.AlreadyPaintedDeathDecal = true
-		util.Decal(VJ_PICK(self.DecalTbl_DeathDecals), data.HitPos + data.HitNormal, data.HitPos - data.HitNormal)
+		util.Decal(VJ.PICK(self.CollisionDecal), data.HitPos + data.HitNormal, data.HitPos - data.HitNormal)
 	end
 	if self.ShakeWorldOnDeath == true then util.ScreenShake(data.HitPos, self.ShakeWorldOnDeathAmplitude, self.ShakeWorldOnDeathFrequency, 1, self.ShakeWorldOnDeathRadius) end
 	self:SetDeathVariablesTrue(data, phys, true)

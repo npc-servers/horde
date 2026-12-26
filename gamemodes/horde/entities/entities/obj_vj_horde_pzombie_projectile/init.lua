@@ -2,7 +2,7 @@ AddCSLuaFile("shared.lua")
 include("shared.lua")
 
 ENT.Model = {"models/spitball_large.mdl"} -- The models it should spawn with | Picks a random one from the table
-ENT.DecalTbl_DeathDecals = {"VJ_AcidSlime1"}
+ENT.CollisionDecal = {"VJ_AcidSlime1"}
 ENT.SoundTbl_Idle = {"vj_acid/acid_idle1.wav"}
 ENT.SoundTbl_OnCollide = {"vj_acid/acid_splat.wav"}
 ENT.DoesRadiusDamage = false -- Should it do a blast damage when it hits something?
@@ -51,10 +51,10 @@ function ENT:CustomOnPhysicsCollide(data, phys)
 			e:Horde_AddDebuffBuildup(HORDE.Status_Break, 50, attacker)
 		end
 	end
-	self:OnCollideSoundCode()
-	if self.PaintDecalOnDeath == true && VJ_PICK(self.DecalTbl_DeathDecals) != false && self.AlreadyPaintedDeathDecal == false then
+	self:PlaySound("OnCollide")
+	if self.PaintDecalOnDeath == true && VJ.PICK(self.CollisionDecal) != false && self.AlreadyPaintedDeathDecal == false then
 		self.AlreadyPaintedDeathDecal = true
-		util.Decal(VJ_PICK(self.DecalTbl_DeathDecals), data.HitPos + data.HitNormal, data.HitPos - data.HitNormal)
+		util.Decal(VJ.PICK(self.CollisionDecal), data.HitPos + data.HitNormal, data.HitPos - data.HitNormal)
 	end
 	self:SetDeathVariablesTrue(data, phys, true)
 	self:Remove()

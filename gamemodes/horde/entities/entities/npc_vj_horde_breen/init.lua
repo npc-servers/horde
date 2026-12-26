@@ -84,36 +84,36 @@ ENT.Horde_NoRandAngle = true
 ENT.GeneralSoundPitch1 = 50
 ENT.GeneralSoundPitch2 = 50
 local finishAttack = {
-	[VJ_ATTACK_MELEE] = function(self, skipStopAttacks)
+	[VJ.ATTACK_TYPE_MELEE] = function(self, skipStopAttacks)
 		if skipStopAttacks != true then
-			timer.Create("timer_melee_finished"..self:EntIndex(), self:DecideAttackTimer(self.NextAnyAttackTime_Melee, self.NextAnyAttackTime_Melee_DoRand, self.TimeUntilMeleeAttackDamage, self.CurrentAttackAnimationDuration), 1, function()
+			timer.Create("timer_melee_finished"..self:EntIndex(), self:GetAttackTimer((self.NextAnyAttackTime_Melee_DoRand and !istable(self.NextAnyAttackTime_Melee) and VJ.SET(self.NextAnyAttackTime_Melee or 0, self.NextAnyAttackTime_Melee_DoRand) or self.NextAnyAttackTime_Melee), self.TimeUntilMeleeAttackDamage, self.AttackAnimDuration or 0), 1, function()
 				self:StopAttacks()
 				self:DoChaseAnimation()
 			end)
 		end
-		timer.Create("timer_melee_finished_abletomelee"..self:EntIndex(), self:DecideAttackTimer(self.NextMeleeAttackTime, self.NextMeleeAttackTime_DoRand), 1, function()
+		timer.Create("timer_melee_finished_abletomelee"..self:EntIndex(), self:GetAttackTimer((self.NextMeleeAttackTime_DoRand and !istable(self.NextMeleeAttackTime) and VJ.SET(self.NextMeleeAttackTime or 0, self.NextMeleeAttackTime_DoRand) or self.NextMeleeAttackTime)), 1, function()
 			self.IsAbleToMeleeAttack = true
 		end)
 	end,
-	[VJ_ATTACK_RANGE] = function(self, skipStopAttacks)
+	[VJ.ATTACK_TYPE_RANGE] = function(self, skipStopAttacks)
 		if skipStopAttacks != true then
-			timer.Create("timer_range_finished"..self:EntIndex(), self:DecideAttackTimer(self.NextAnyAttackTime_Range, self.NextAnyAttackTime_Range_DoRand, self.TimeUntilRangeAttackProjectileRelease, self.CurrentAttackAnimationDuration), 1, function()
+			timer.Create("timer_range_finished"..self:EntIndex(), self:GetAttackTimer((self.NextAnyAttackTime_Range_DoRand and !istable(self.NextAnyAttackTime_Range) and VJ.SET(self.NextAnyAttackTime_Range or 0, self.NextAnyAttackTime_Range_DoRand) or self.NextAnyAttackTime_Range), self.TimeUntilRangeAttackProjectileRelease, self.AttackAnimDuration or 0), 1, function()
 				self:StopAttacks()
 				self:DoChaseAnimation()
 			end)
 		end
-		timer.Create("timer_range_finished_abletorange"..self:EntIndex(), self:DecideAttackTimer(self.NextRangeAttackTime, self.NextRangeAttackTime_DoRand), 1, function()
+		timer.Create("timer_range_finished_abletorange"..self:EntIndex(), self:GetAttackTimer((self.NextRangeAttackTime_DoRand and !istable(self.NextRangeAttackTime) and VJ.SET(self.NextRangeAttackTime or 0, self.NextRangeAttackTime_DoRand) or self.NextRangeAttackTime)), 1, function()
 			self.IsAbleToRangeAttack = true
 		end)
 	end,
-	[VJ_ATTACK_LEAP] = function(self, skipStopAttacks)
+	[VJ.ATTACK_TYPE_LEAP] = function(self, skipStopAttacks)
 		if skipStopAttacks != true then
-			timer.Create("timer_leap_finished"..self:EntIndex(), self:DecideAttackTimer(self.NextAnyAttackTime_Leap, self.NextAnyAttackTime_Leap_DoRand, self.TimeUntilLeapAttackDamage, self.CurrentAttackAnimationDuration), 1, function()
+			timer.Create("timer_leap_finished"..self:EntIndex(), self:GetAttackTimer((self.NextAnyAttackTime_Leap_DoRand and !istable(self.NextAnyAttackTime_Leap) and VJ.SET(self.NextAnyAttackTime_Leap or 0, self.NextAnyAttackTime_Leap_DoRand) or self.NextAnyAttackTime_Leap), self.TimeUntilLeapAttackDamage, self.AttackAnimDuration or 0), 1, function()
 				self:StopAttacks()
 				self:DoChaseAnimation()
 			end)
 		end
-		timer.Create("timer_leap_finished_abletoleap"..self:EntIndex(), self:DecideAttackTimer(self.NextLeapAttackTime, self.NextLeapAttackTime_DoRand), 1, function()
+		timer.Create("timer_leap_finished_abletoleap"..self:EntIndex(), self:GetAttackTimer((self.NextLeapAttackTime_DoRand and !istable(self.NextLeapAttackTime) and VJ.SET(self.NextLeapAttackTime or 0, self.NextLeapAttackTime_DoRand) or self.NextLeapAttackTime)), 1, function()
 			self.IsAbleToLeapAttack = true
 		end)
 	end
@@ -153,7 +153,7 @@ function ENT:CustomOnThink()
 				end)
 				self.NextBlastTime = CurTime() + self.NextBlastCooldown
 				self.DamageReceived = 0
-				finishAttack[VJ_ATTACK_RANGE](self)
+				finishAttack[VJ.ATTACK_TYPE_RANGE](self)
 			end
 		else
 			sound.Play("weapons/physcannon/physcannon_charge.wav", self:GetPos())
@@ -180,7 +180,7 @@ function ENT:CustomOnThink()
 				end
 			end)
 			self.NextBlastTime = CurTime() + self.NextBlastCooldown
-			finishAttack[VJ_ATTACK_RANGE](self)
+			finishAttack[VJ.ATTACK_TYPE_RANGE](self)
 		end
 	end
 end
@@ -240,7 +240,7 @@ function ENT:CustomOnInitialize()
 end
 
 function ENT:RangeAttackCode()
-	if self.Dead == true or self.vACT_StopAttacks == true or self.Flinching == true or self.MeleeAttacking == true then return end
+	if self.Dead == true or self.PauseAttacks == true or self.Flinching == true or self.MeleeAttacking == true then return end
 	if IsValid(self:GetEnemy()) then
 		self.RangeAttacking = true
 		self:PlaySoundSystem("RangeAttack")
@@ -270,10 +270,10 @@ function ENT:RangeAttackCode()
 		self:CustomRangeAttackCode_AfterProjectileSpawn(projectile)
 	end
 	if self.AlreadyDoneRangeAttackFirstProjectile == false && self.TimeUntilRangeAttackProjectileRelease != false then
-		self:RangeAttackCode_DoFinishTimers()
+		-- RangeAttackCode_DoFinishTimers() removed in VJ Base 3
 	end
 	self.AlreadyDoneRangeAttackFirstProjectile = true
-	finishAttack[VJ_ATTACK_RANGE](self)
+	finishAttack[VJ.ATTACK_TYPE_RANGE](self)
 end
 
 
@@ -318,7 +318,7 @@ function ENT:CustomOnTakeDamage_AfterDamage(dmginfo, hitgroup)
         self.Critical = true
 		self.AnimTbl_Walk = ACT_RUN
 		self.AnimTbl_Run = ACT_RUN
-		self.AnimationPlaybackRate = 1.25
+		self.AnimPlaybackRate = 1.25
     end
 	self.DamageReceived = self.DamageReceived + dmginfo:GetDamage()
 end
