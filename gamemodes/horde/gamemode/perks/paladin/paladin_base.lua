@@ -136,7 +136,7 @@ PERK.Hooks.Horde_Paladin_OnLoseFaith = function( ply )
     if not ply:Horde_GetPerk( "paladin_base" ) then return end
 
     local aura = ply.Horde_PaladinAura
-    if not aura then return end
+    if not IsValid( aura ) then return end
 
     local entsInside = aura.Entities
     if not entsInside then return end
