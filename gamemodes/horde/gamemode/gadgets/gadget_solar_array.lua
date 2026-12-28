@@ -31,7 +31,7 @@ GADGET.Hooks.Horde_UseActiveGadget = function (ply)
             dmg:SetDamageType(DMG_SHOCK)
             dmg:SetAttacker(ply)
             dmg:SetInflictor(ply)
-            dmg:SetDamagePosition(ply:GetPos())
+            dmg:SetDamagePosition(ent:GetPos())
             ent:TakeDamageInfo(dmg)
         end
     end
