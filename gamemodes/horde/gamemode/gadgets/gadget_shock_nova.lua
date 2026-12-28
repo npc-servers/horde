@@ -23,7 +23,7 @@ local function DoShockNova(ply, pos)
     dmg:SetAttacker(ply)
     dmg:SetInflictor(ply)
     dmg:SetDamageType(DMG_SHOCK)
-    dmg:SetDamage(50)
+    dmg:SetDamage(100)
     dmg:SetDamagePosition(pos)
     util.BlastDamageInfo(dmg, pos, radius)
 end
