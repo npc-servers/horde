@@ -35,7 +35,7 @@ GADGET.Hooks.Horde_UseActiveGadget = function(ply)
     if CLIENT then return end
     if ply:Horde_GetGadget() ~= "gadget_shock_nova" then return end
     local timer_shocknova = GetShockNovaTimerName(ply)
-    timer.Create(timer_shocknova, 0.25, 5, function()
+    timer.Create(timer_shocknova, 0.25, 20, function()
         if not IsValid(ply) then timer.Remove(timer_shocknova) return end
 
         local positions = { AdjustZ(ply:GetPos()) }
