@@ -16,9 +16,9 @@ if CLIENT then
 	killicon.Add( LangName, "HUD/killicons/default", Color( 255, 80, 0, 255 ) )
 	language.Add( "#" .. LangName, Name )
 	killicon.Add( "#" .. LangName, "HUD/killicons/default", Color( 255, 80, 0, 255 ) )
-end
 
-if not SERVER then return end
+	return
+end
 
 ENT.Model = { "models/items/ar2_grenade.mdl" }
 ENT.DoesDirectDamage = true
