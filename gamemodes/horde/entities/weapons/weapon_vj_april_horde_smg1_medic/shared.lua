@@ -27,7 +27,7 @@ SWEP.Primary.ClipSize = 30
 SWEP.Primary.Ammo = "SMG1"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^weapons/smg1/npc_smg1_fire1.wav"
+SWEP.Primary.Sound = "^horde/weapons/plague/smg_fire.wav"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
