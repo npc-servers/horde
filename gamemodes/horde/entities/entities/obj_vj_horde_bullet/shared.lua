@@ -24,7 +24,7 @@ ENT.Model = { "models/items/ar2_grenade.mdl" }
 ENT.DoesDirectDamage = true
 ENT.DirectDamage = 5
 ENT.DirectDamageType = DMG_BULLET
-ENT.TracerColor = Color( 255, 255, 128 )
+ENT.TracerColor = Color( 255, 255, 120 )
 ENT.TracerWidth = 5
 ENT.Horde_Plague_Soldier = true
 
