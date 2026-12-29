@@ -3,7 +3,7 @@
 
 HORDE.Difficulty = {
     [1] = {
-        name = "Standard", -- Old swarm, more enemies.
+        name = "STANDARD", -- Old swarm, more enemies.
         damageMultiplier = 1.8,
         enemyCountMultiplier = 1.4,
         rewardMultiplier = 0.3,
