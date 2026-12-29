@@ -27,7 +27,7 @@ SWEP.Primary.ClipSize = 30
 SWEP.Primary.Ammo = "SMG1"
 
 SWEP.Primary.DisableBulletCode = true
-SWEP.Primary.Sound = "^horde/weapons/plague/smg_medic_fire.wav"
+SWEP.Primary.Sound = "^weapons/smg1/npc_smg1_fire1.wav"
 SWEP.Primary.SoundLevel = 140
 SWEP.Primary.SoundPitch	= VJ_Set( 100, 105 )
 SWEP.Primary.HasDistantSound = false
@@ -61,7 +61,7 @@ function SWEP:NPC_SecondaryFire_BeforeTimer()
 	effects.BeamRingPoint( myPos, 1.25, 0, 100, 5, 32, Color( 0, 255, 0 ) )
 	-- effects.BeamRingPoint( myPos, 1.5, 0, 200, 10, 64, Color( 255, 255, 255 ) )
 
-	VJ_EmitSound( self, ")weapons/physcannon/physcannon_charge.wav", 90 )
+	VJ_EmitSound( self, ")weapons/physcannon/physcannon_claws_open.wav", 90 )
 end
 
 function SWEP:NPC_SecondaryFire()
