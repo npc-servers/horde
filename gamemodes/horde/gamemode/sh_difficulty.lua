@@ -95,7 +95,7 @@ HORDE.Difficulty = {
         additionalPack = 2,
         additionalAmmoBoxes = 1,
         hemorrhagePercentage = 0.5,
-        xpMultiStart = 8,
+        xpMultiStart = 10,
         xpMultiEnd = 12,
     },
     [5] = {
