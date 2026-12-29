@@ -15,15 +15,7 @@ if SERVER then
     self:PhysicsInit( SOLID_VPHYSICS )
     self:SetCollisionGroup( COLLISION_GROUP_PLAYER_MOVEMENT )
     self:DrawShadow( false )
-    local trail = ents.Create( "info_particle_system" )
-    trail:SetParent( self )
-    trail:SetOwner( self.Owner )
-    trail:SetPos( self:GetPos() )
-    trail:SetAngles( self:GetAngles() )
-    trail:Spawn()
-    trail:Activate()
-    trail:Fire( "start", "", 0 )
-    self.Trail = trail
+    self.Trail = util.SpriteTrail( self, 0, Color( 255, 0, 0 ), false, 5, 20, 1.5, 5 / ( ( 2 + 10 ) * 0.5 ), "trails/laser.vmt" )
 end
 self.Activation = 0
 self.ActivationTimer = CurTime() + 0.7
@@ -84,5 +76,5 @@ function ENT:OnRemove()
             self.Pulse:Fire( "kill", "", 0 )
         end
     end
-    util.BlastDamage(self, self.Owner, self:GetPos(), 150, 200)
+    util.BlastDamage(self, self.Owner, self:GetPos(), 200, 400)
 end

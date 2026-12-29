@@ -105,7 +105,7 @@ function ENT:Detonate()
             end)
         end
     end)
-    util.BlastDamage(self, attacker, self:GetPos(), 200, 125)
+    util.BlastDamage(self, attacker, self:GetPos(), 500, 350)
 
     self:FireBullets({
         Attacker = attacker,
