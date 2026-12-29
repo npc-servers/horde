@@ -208,7 +208,11 @@ function HORDE:GetDefaultGadgets()
     HORDE:CreateGadgetItem( "gadget_flash", 2500, 2, { Berserker = true, Samurai = true, ["Cyborg Ninja"] = true }, { Berserker = 10 }, nil, { HORDE.DMG_SLASH } )
     HORDE:CreateGadgetItem( "gadget_berserk_armor", 2500, 2, { Berserker = true, Samurai = true, ["Cyborg Ninja"] = true }, { Berserker = 15 } )
     HORDE:CreateGadgetItem( "gadget_hemocannon", 3000, 3, { Berserker = true, Samurai = true, ["Cyborg Ninja"] = true }, { Berserker = 20 }, nil, { HORDE.DMG_SLASH } )
-    HORDE:CreateGadgetItem( "gadget_omnislash", 3250, 2, { Berserker = true, Samurai = true, ["Cyborg Ninja"] = true }, { Berserker = 25 }, nil, { HORDE.DMG_SLASH } )
+    HORDE:CreateGadgetItem( "gadget_omnislash", 3250, 2, { Berserker = true, Samurai = true}, { Berserker = 25 }, nil, { HORDE.DMG_SLASH } )
+
+    -- Cyborg Ninja --
+    HORDE:CreateGadgetItem( "gadget_rifle_draw", 2500, 1, { ["Cyborg Ninja"] = true }, { ["Cyborg Ninja"] = 25 } )
+    HORDE:CreateGadgetItem( "gadget_static_discharge", 2500, 1, { ["Cyborg Ninja"] = true }, { ["Cyborg Ninja"] = 5 } )
 
     -- Warden --
     HORDE:CreateGadgetItem( "gadget_solar_array", 2000, 1, { Warden = true, Paladin = true }, { Warden = 5 } )
