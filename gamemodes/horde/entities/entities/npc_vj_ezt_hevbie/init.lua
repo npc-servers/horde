@@ -197,7 +197,7 @@ function ENT:CustomOnThink()
 end
 
 function ENT:CustomOnKilled()
-	VJ_EmitSound( self, "npc/hevzombie/zvoxflatline.wav", 75, math.random( 80, 100 ) )
+	VJ_EmitSound( self, "vj_horde/hev_zombie/zvoxflatline.wav", 75, math.random( 80, 100 ) )
 end
 
 function ENT:CustomOnRemove()
