@@ -1,5 +1,5 @@
 AddCSLuaFile()
-if ( not file.Exists( "autorun/vj_base_autorun.lua", "LUA" ) ) then return end
+if not file.Exists( "autorun/vj_base_autorun.lua", "LUA" ) then return end
 
 ENT.Type = "anim"
 ENT.Base = "obj_vj_projectile_base"
@@ -50,7 +50,7 @@ function ENT:CustomOnInitialize()
 	end )
 end
 
-function ENT:CustomOnDoDamage_Direct(data, phys, hitEnt)
+function ENT:CustomOnDoDamage_Direct( data, phys, hitEnt )
 	if hitEnt:IsNPC() then
 		local damagecode = DamageInfo()
 		damagecode:SetDamage( self.DirectDamage / 2 )
