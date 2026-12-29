@@ -34,6 +34,8 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet:SetPos( self:GetAttachment ( self:LookupAttachment( "muzzle" ) ) .Pos )
 	bullet:SetAngles( self:GetOwner():GetAngles() )
 	bullet:SetOwner( self:GetOwner() )
+	bullet.TracerColor = Color( 255, 255, 255 )
+	bullet.TracerWidth = 20
 	bullet:Activate()
 	bullet:Spawn()
 
