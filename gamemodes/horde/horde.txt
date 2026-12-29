@@ -2,7 +2,7 @@
 {
 	"base"		"sandbox"
 	"title"		"Horde"
-	"maps"		"hr"
+	"maps"		"hr_"
 	"menusystem"	"1"
 	"category"	"pve"
 	
@@ -59,9 +59,9 @@
 		7
 		{
 			"name"		"horde_difficulty"
-			"text"		"Difficulty (1=CASUAL, 2=NORMAL, 3=MEDIUM, 4=HARD, 5=VETERAN, 6=ELITE-RUSH, 7=BOSS-RUSH, 8=REALISM, 9=APRIL-FOOLS)"
+			"text"		"Difficulty (1=STANDARD, 2=HARD, 3=VETERAN, 4=REALISM, 5=ELITE-RUSH, 6=BOSS-RUSH, 7=APRIL-FOOLS)"
 			"type"		"Numeric"
-			"default"	"3"
+			"default"	"1"
 			"singleplayer" ""
 		}
 		8
