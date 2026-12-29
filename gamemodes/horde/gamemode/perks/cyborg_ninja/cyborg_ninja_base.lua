@@ -71,15 +71,18 @@ if CLIENT then return end
 PERK.Hooks.Horde_PrecomputePerkLevelBonus = function( ply )
     if not ply:Horde_GetPerk( "cyborg_ninja_base" ) then return end
 
-    local level = ply:Horde_GetLevel( "cyborg_ninja" )
+    local level = ply:Horde_GetLevel( "Cyborg Ninja" )
     ply:Horde_SetPerkLevelBonus( "cyborg_ninja_base_armor_regen", math.min( math.floor( level / 5 ), 5 ) )
     ply:Horde_SetPerkLevelBonus( "cyborg_ninja_base_armor_max", math.min( level * 4, 100 ) )
 
     timer.Simple( 0, function()
+        if not IsValid( ply ) then return end
         ply:Horde_SetArmorRegenMax( 1 )
     end )
 
     ply:Horde_SetArmorRegenAmount( 10 + ply:Horde_GetPerkLevelBonus( "cyborg_ninja_base_armor_regen" ) )
+    ply:Horde_SetArmorRegenEnabled( not ply.Horde_In_Blade_Mode )
+    ply:Horde_SetMaxArmor()
 end
 
 -- This sets up the armor regen and max armor bonus
