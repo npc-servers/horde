@@ -24,7 +24,7 @@ HORDE.Difficulty = {
         additionalAmmoBoxes = 2,
         hemorrhagePercentage = 0.5,
         xpMultiStart = 2,
-        xpMultiEnd = 4,
+        xpMultiEnd = 6,
     },
     [2] = {
         name = "HARD", -- HARD difficulty, 100% mutation for non-Elite, was CHAOS.
@@ -48,7 +48,7 @@ HORDE.Difficulty = {
         additionalAmmoBoxes = 2,
         hemorrhagePercentage = 0.5,
         xpMultiStart = 4,
-        xpMultiEnd = 6,
+        xpMultiEnd = 8,
     },
     [3] = {
         name = "VETERAN", -- VETERAN difficulty, 100% mutation, extra enemies.
@@ -72,7 +72,7 @@ HORDE.Difficulty = {
         additionalAmmoBoxes = 2,
         hemorrhagePercentage = 0.5,
         xpMultiStart = 6,
-        xpMultiEnd = 8,
+        xpMultiEnd = 10,
     },
     [4] = {
         name = "REALISM", -- REALISM difficulty, extra challenging, high xp gain.
@@ -96,7 +96,7 @@ HORDE.Difficulty = {
         additionalAmmoBoxes = 1,
         hemorrhagePercentage = 0.5,
         xpMultiStart = 10,
-        xpMultiEnd = 12,
+        xpMultiEnd = 14,
     },
     [5] = {
         name = "ELITE-RUSH", -- No regular enemies spawn.
@@ -120,7 +120,7 @@ HORDE.Difficulty = {
         additionalAmmoBoxes = 12,
         hemorrhagePercentage = 0.5,
         xpMultiStart = 2,
-        xpMultiEnd = 4,
+        xpMultiEnd = 6,
     },
     [6] = {
         name = "BOSS-RUSH", -- Boss spawns in every wave.
@@ -144,7 +144,7 @@ HORDE.Difficulty = {
         additionalAmmoBoxes = 12,
         hemorrhagePercentage = 0.5,
         xpMultiStart = 2,
-        xpMultiEnd = 4,
+        xpMultiEnd = 6,
     },
     [7] = {
         name = "APRIL-FOOLS", -- 2026 April Fools event without secret enemies.
@@ -167,7 +167,7 @@ HORDE.Difficulty = {
         additionalPack = 4,
         additionalAmmoBoxes = 2,
         hemorrhagePercentage = 0.5,
-        xpMultiStart = 6,
+        xpMultiStart = 2,
         xpMultiEnd = 8,
     },
 }
