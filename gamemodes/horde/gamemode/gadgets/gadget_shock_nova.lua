@@ -56,10 +56,20 @@ GADGET.Hooks.Horde_UseActiveGadget = function(ply)
         if ply.Horde_GetPerk and ply.Horde_GetPerk("warden_ex_machina") then
             local towers = HORDE.player_drop_entities and HORDE.player_drop_entities[ply:SteamID()]
 
+            print("[Shock Nova] Tower table:", towers)
+
             if towers then
                 for _, ent in pairs(towers) do
-                    if IsValid(ent) and ent.Horde_WardenAura then
-                        table.insert(positions, AdjustZ(ent:GetPos()))
+                    print("[Shock Nova] Entity:", ent)
+
+                    if IsValid(ent) then
+                        print("[Shock Nova] Class:", ent:GetClass())
+                        print("[Shock Nova] Warden Aura:", ent.Horde_WardenAura)
+
+                        if ent.Horde_WardenAura then
+                            table.insert(positions, AdjustZ(ent:GetPos()))
+                            print("[Shock Nova] Added Watchtower position")
+                        end
                     end
                 end
             end
@@ -72,6 +82,7 @@ GADGET.Hooks.Horde_UseActiveGadget = function(ply)
         end
 
         for _, pos in ipairs(positions) do
+            print("[Shock Nova] Executing shockwave at:", pos)
             DoShockNova(ply, pos)
         end
     end)
