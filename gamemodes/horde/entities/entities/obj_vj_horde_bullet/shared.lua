@@ -33,7 +33,7 @@ function ENT:CustomOnInitialize()
 	self:SetRenderMode( RENDERMODE_TRANSCOLOR )
 	self:SetColor( Color( 255, 255, 255, 0 ) )
 	util.SpriteTrail( self, 0, self.TracerColor, false, self.TracerWidth, self.TracerWidth, 0.1, 1 / ( ( self.TracerWidth + self.TracerWidth ) * 0.5 ), "trails/laser.vmt" )
-	
+
 	local light = ents.Create( "env_sprite" )
 	light:SetKeyValue( "model", "sprites/glow1.spr" )
 	light:SetKeyValue( "rendercolor", "200 200 200" )
@@ -43,7 +43,7 @@ function ENT:CustomOnInitialize()
 	light:SetParent( self, 0 )
 	light:Spawn()
 	self:DeleteOnRemove( light )
-	
+
 	timer.Simple( 4, function ()
 		if not IsValid( self ) then return end
 		self:Remove()
