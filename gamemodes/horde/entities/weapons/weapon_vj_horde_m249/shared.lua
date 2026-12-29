@@ -35,7 +35,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet:SetAngles( self:GetOwner():GetAngles() )
 	bullet:SetOwner( self:GetOwner() )
 	bullet.TracerColor = Color( 255, 255, 255 )
-	ENT.TracerWidth = 10
+	bullet.TracerWidth = 10
 	bullet:Activate()
 	bullet:Spawn()
 
