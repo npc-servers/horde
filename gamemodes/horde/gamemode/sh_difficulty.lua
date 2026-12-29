@@ -3,7 +3,7 @@
 
 HORDE.Difficulty = {
     [1] = {
-        name = "STANDARD", -- Old swarm, more enemies.
+        name = "STANDARD", -- STANDARD difficulty, was SWARM.
         damageMultiplier = 1.8,
         enemyCountMultiplier = 1.4,
         rewardMultiplier = 0.3,
@@ -27,7 +27,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 4,
     },
     [2] = {
-        name = "HARD", -- Hard difficulty, 100% mutation for non-Elite.
+        name = "HARD", -- HARD difficulty, 100% mutation for non-Elite, was CHAOS.
         damageMultiplier = 2,
         enemyCountMultiplier = 1.2,
         rewardMultiplier = 0.3,
@@ -51,7 +51,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 6,
     },
     [3] = {
-        name = "VETERAN", -- Veteran difficulty, 100% mutation, extra enemies.
+        name = "VETERAN", -- VETERAN difficulty, 100% mutation, extra enemies.
         damageMultiplier = 2.1,
         enemyCountMultiplier = 1.4,
         rewardMultiplier = 0.3,
@@ -75,7 +75,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 8,
     },
     [4] = {
-        name = "REALISM", -- VETERAN difficulty but much higher damage
+        name = "REALISM", -- REALISM difficulty, extra challenging, high xp gain.
         damageMultiplier = 3.8,
         enemyCountMultiplier = 1.75,
         rewardMultiplier = 0.2,
@@ -99,7 +99,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 12,
     },
     [5] = {
-        name = "ELITE-RUSH", -- Elites only, Hard/Veteran spawns, Normal difficulty.
+        name = "ELITE-RUSH", -- No regular enemies spawn.
         damageMultiplier = 1.6,
         enemyCountMultiplier = 1,
         rewardMultiplier = 0.4,
@@ -123,7 +123,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 4,
     },
     [6] = {
-        name = "BOSS-RUSH", -- Bosses spawn every wave, Normal difficulty.
+        name = "BOSS-RUSH", -- Boss spawns in every wave.
         damageMultiplier = 1.6,
         enemyCountMultiplier = 1,
         rewardMultiplier = 0.4,
@@ -147,7 +147,7 @@ HORDE.Difficulty = {
         xpMultiEnd = 4,
     },
     [7] = {
-        name = "APRIL-FOOLS", -- 2026 April Fools event, 1.5x extra enemies, Veteran difficulty.
+        name = "APRIL-FOOLS", -- 2026 April Fools event without secret enemies.
         damageMultiplier = 2.2,
         enemyCountMultiplier = 2.1,
         rewardMultiplier = 0.3,
