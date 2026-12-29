@@ -50,7 +50,7 @@ function ENT:CustomOnInitialize()
 	end )
 end
 
-function ENT:CustomOnDoDamage_Direct( data, phys, hitEnt )
+function ENT:CustomOnDoDamage_Direct( _, _, hitEnt )
 	if hitEnt:IsNPC() then
 		local damagecode = DamageInfo()
 		damagecode:SetDamage( self.DirectDamage / 2 )
