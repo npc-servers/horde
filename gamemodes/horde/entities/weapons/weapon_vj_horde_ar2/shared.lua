@@ -34,7 +34,7 @@ SWEP.Primary.HasDistantSound = false
 
 SWEP.PrimaryEffects_MuzzleParticles = { "vj_rifle_full_blue" }
 SWEP.PrimaryEffects_SpawnShells = false
-SWEP.PrimaryEffects_DynamicLightColor = Color( 0, 31, 225 )
+SWEP.PrimaryEffects_DynamicLightColor = Color( 0, 30, 225 )
 
 function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	if CLIENT then return end
@@ -44,8 +44,8 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet:SetAngles( self:GetOwner():GetAngles() )
 	bullet:SetOwner( self:GetOwner() )
 	bullet:Activate()
-	bullet.TracerColor = Color( 0, 191, 255 )
-	bullet.TracerWidth = 20
+	bullet.TracerColor = Color( 0, 150, 255 )
+	bullet.TracerWidth = 10
 	bullet:Spawn()
 
 	bullet.DirectDamage = 4
