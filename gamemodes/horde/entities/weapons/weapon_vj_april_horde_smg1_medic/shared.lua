@@ -42,6 +42,7 @@ function SWEP:CustomOnPrimaryAttack_BeforeShoot()
 	bullet:SetAngles( self:GetOwner():GetAngles() )
 	bullet:SetOwner( self:GetOwner() )
 	bullet:Activate()
+	bullet.TracerColor = Color( 50, 255, 100 )
 	bullet:Spawn()
 
 	bullet.DirectDamage = 3
@@ -61,7 +62,7 @@ function SWEP:NPC_SecondaryFire_BeforeTimer()
 	effects.BeamRingPoint( myPos, 1.25, 0, 100, 5, 32, Color( 0, 255, 0 ) )
 	-- effects.BeamRingPoint( myPos, 1.5, 0, 200, 10, 64, Color( 255, 255, 255 ) )
 
-	VJ_EmitSound( self, ")weapons/physcannon/physcannon_charge.wav", 90 )
+	VJ_EmitSound( self, ")weapons/physcannon/physcannon_claws_open.wav", 90 )
 end
 
 function SWEP:NPC_SecondaryFire()

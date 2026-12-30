@@ -190,14 +190,14 @@ function ENT:CustomOnThink()
 	if self.Suit_ChatterT < CurTime() then
 		if math.random( 1, 2 ) == 1 then
 			VJ_STOPSOUND( self.Suit_ChatterSd )
-			self.Suit_ChatterSd = VJ_CreateSound( self, "vj_horde/hev_zombie/zvox".. math.random( 1, 15 ) ..".wav", 75, math.random( 80, 100 ) )
+			self.Suit_ChatterSd = VJ_CreateSound( self, "vj_horde/hev_zombie/zvox".. math.random( 1, 14 ) ..".wav", 75, math.random( 80, 100 ) )
 		end
 		self.Suit_ChatterT = CurTime() + math.Rand( 4, 11 )
 	end
 end
 
 function ENT:CustomOnKilled()
-	VJ_EmitSound( self, "npc/hevzombie/zvoxflatline.wav", 75, math.random( 80, 100 ) )
+	VJ_EmitSound( self, "vj_horde/hev_zombie/zvoxflatline.wav", 75, math.random( 80, 100 ) )
 end
 
 function ENT:CustomOnRemove()
