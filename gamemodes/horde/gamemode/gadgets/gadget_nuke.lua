@@ -96,13 +96,13 @@ GADGET.Hooks.Horde_UseActiveGadget = function (ply)
                 local x = math.cos(angle) * distance
                 local y = math.sin(angle) * distance
                 local blast_pos = pos + Vector(x, y, 0)
-                Blast(attacker, ent, blast_pos, 1000, 800, "vj_explosion" .. math.random( 1,3 ), "ambient/explosions/explode_" .. i .. ".wav")
+                Blast(attacker, ent, blast_pos, 1000, 800, "explosion_2", "ambient/explosions/exp" .. math.random( 1,4 ) .. ".wav")
             end )
         end
 
         timer.Simple(2, function ()
             if not ply:IsValid() then attacker = Entity(0) end
-            Blast(attacker, ent, pos, 1600, 1500, "explosion_huge", "ambient/explosions/explode_1.wav")
+            Blast(attacker, ent, pos, 1600, 1500, "explosion_huge", "ambient/explosions/explode_6.wav")
         end )
 
         HORDE:CreateTimer("NukeDecay", 1, 45, function ()
