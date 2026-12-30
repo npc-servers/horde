@@ -54,7 +54,7 @@ function ENT:CustomOnExplode()
 	self:DeleteOnRemove( expLight )
 	self:EmitSound( ")ambient/explosions/explode_" .. math.random( 1, 5 ) .. ".wav", 125, 100, 1, CHAN_AUTO )
 
-	util.ScreenShake( self:GetPos(), 16, 200, 1, 2000 )
+	util.ScreenShake( self:GetPos(), 16, 100, 1, 1000 )
 
 	local effectdata = EffectData()
 	effectdata:SetOrigin( self:GetPos() )
