@@ -9,21 +9,24 @@ GADGET.Params = {
 }
 GADGET.Hooks = {}
 
-GADGET.Hooks.PlayerHurt = function(victim, attacker)
-    if not IsValid(victim) or victim:Horde_GetGadget() ~= "gadget_static_discharge" or not victim:Alive() then return end
-    if victim.DischargeActive or not IsValid(attacker) or not attacker:IsNPC() then return end
+GADGET.Hooks.Horde_OnPlayerDamageTaken = function (ply, dmg, bonus)
+    if not IsValid(ply) or ply:Horde_GetGadget() ~= "gadget_static_discharge" or not ply:Alive() then return end
+    if ply.DischargeActive or not dmg or dmg:GetDamage() <= 0 then return end
+
+    local attacker = dmg:GetAttacker()
+    if not IsValid(attacker) or not attacker:IsNPC() then return end
 
     local damage = DamageInfo()
-    damage:SetAttacker(victim)
-    damage:SetInflictor(victim)
+    damage:SetAttacker(ply)
+    damage:SetInflictor(ply)
     damage:SetDamageType(DMG_SHOCK)
-    damage:SetDamage(500)
+    damage:SetDamage(GADGET.Params[1].value)
 
     local effect = EffectData()
-    effect:SetOrigin(victim:GetPos())
+    effect:SetOrigin(ply:GetPos())
     util.Effect("explosion_shock", effect, true, true)
 
-    victim.DischargeActive = true
-    util.BlastDamageInfo(damage, victim:GetPos(), 500)
-    victim.DischargeActive = nil
+    ply.DischargeActive = true
+    util.BlastDamageInfo(damage, ply:GetPos(), GADGET.Params[1].value)
+    ply.DischargeActive = nil
 end

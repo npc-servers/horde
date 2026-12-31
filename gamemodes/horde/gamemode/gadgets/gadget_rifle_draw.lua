@@ -9,13 +9,14 @@ GADGET.Params = {}
 GADGET.Hooks = {}
 
 GADGET.Hooks.Horde_UseActiveGadget = function(ply)
-    if CLIENT or ply:Horde_GetGadget() ~= "gadget_rifle_draw" then return end
+    if ply:Horde_GetGadget() ~= "gadget_rifle_draw" then return end
 
-    local trace = util.TraceLine(util.GetPlayerTrace(ply))
+    local range = 196
+    local trace = HORDE:traceSolidIgnoreAllies(ply, range)
     local ent = trace.Entity
     local distance = trace.StartPos:Distance(trace.HitPos)
 
-    if not IsValid(ent) or not ent:IsNPC() or distance > 196 then
+    if not IsValid(ent) or not ent:IsNPC() or distance > range then
         ply:EmitSound("items/suitchargeno1.wav")
         ply:Horde_SetGadgetCooldown(1)
         return
