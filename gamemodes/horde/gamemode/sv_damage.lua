@@ -409,13 +409,8 @@ end)
 
 hook.Add("Horde_OnPlayerDamageTaken",  "Horde_MeteorDefense", function (ply, dmginfo, bonus)
     if ply:Horde_GetMaxMind() > 0 and IsValid(dmginfo:GetInflictor()) and dmginfo:GetInflictor():GetClass() == "projectile_horde_meteor" then
-        if dmginfo:IsDamageType(DMG_BLAST) then
-            dmginfo:SetDamage(math.min(10, dmginfo:GetDamage()))
-            dmginfo:SetDamageType(DMG_DIRECT)
-        else
-            dmginfo:SetDamage(math.min(70, dmginfo:GetDamage()))
-            dmginfo:SetDamageType(DMG_DIRECT)
-        end
+        dmginfo:SetDamage(math.min(25, dmginfo:GetDamage()))
+        dmginfo:SetDamageType(DMG_DIRECT)
     end
 end)
 
