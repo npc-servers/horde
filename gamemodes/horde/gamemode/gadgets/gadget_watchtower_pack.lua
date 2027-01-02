@@ -11,9 +11,7 @@ GADGET.Hooks = {}
 GADGET.Hooks.Horde_UseActiveGadget = function (ply)
     if CLIENT then return end
     if ply:Horde_GetGadget() ~= "gadget_watchtower_pack" then return end
-    if ply.Horde_Extra_Watchtower then
-        ply.Horde_Extra_Watchtower:Remove()
-    end
+    SafeRemoveEntity(ply.Horde_Extra_Watchtower)
     local ent = ents.Create("horde_watchtower")
     local pos = ply:GetPos()
     local dir = (ply:GetEyeTrace().HitPos - pos)
@@ -30,16 +28,12 @@ end
 
 GADGET.Hooks.Horde_OnSetGadget = function (ply, gadget)
     if CLIENT then return end
-    if ply.Horde_Extra_Watchtower then
-        ply.Horde_Extra_Watchtower:Remove()
-    end
+    SafeRemoveEntity(ply.Horde_Extra_Watchtower)
     ply.Horde_Extra_Watchtower = nil
 end
 
 GADGET.Hooks.Horde_OnUnsetGadget = function (ply, gadget)
     if CLIENT then return end
-    if ply.Horde_Extra_Watchtower then
-        ply.Horde_Extra_Watchtower:Remove()
-    end
+    SafeRemoveEntity(ply.Horde_Extra_Watchtower)
     ply.Horde_Extra_Watchtower = nil
 end

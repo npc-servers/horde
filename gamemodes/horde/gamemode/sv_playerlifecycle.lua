@@ -650,6 +650,9 @@ hook.Add("PlayerDisconnected", "Horde_PlayerDisconnect", function(ply)
         end
     end
 
+    -- The Watchtower Pack tower isn't in the list above
+    SafeRemoveEntity(ply.Horde_Extra_Watchtower)
+
     timer.Simple(0, function() HORDE:CheckAlivePlayers() end)
 end)
 
