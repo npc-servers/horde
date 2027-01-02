@@ -57,6 +57,8 @@ SWEP.AimColor = Color(100,150,200,255)
 
 function SWEP:DrawHUD()
     if CLIENT then
+    -- The owner can already be gone for a moment when the weapon is dropped or removed
+    if not IsValid(self.Owner) then return end
     local x, y
     local tr = self.Owner:GetEyeTrace()
     if ( self.Owner == LocalPlayer() and self.Owner:ShouldDrawLocalPlayer() ) then
@@ -800,6 +802,7 @@ end
 if CLIENT then
     SWEP.vRenderOrder = nil
     function SWEP:ViewModelDrawn()
+        if not IsValid(self.Owner) then return end
         if self.Owner:KeyDown(IN_ATTACK) then
             local vm = LocalPlayer():GetViewModel()
             local endpos = self.Owner:GetShootPos() + self.Owner:GetAimVector() * 150
