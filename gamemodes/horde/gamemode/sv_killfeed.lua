@@ -1,6 +1,12 @@
 util.AddNetworkString( "killfeed_player_killed_npc" )
 util.AddNetworkString( "killfeed_player_died" )
 
+-- Send name and team instead of the entity, it can be NULL on clients
+local function writePlayer( ply )
+    net.WriteString( ply:Nick() )
+    net.WriteUInt( ply:Team(), 16 )
+end
+
 -- Disable defaults
 function GM:SendDeathNotice() end
 function GM:OnNPCKilled( ent, attacker, inflictor )
@@ -9,7 +15,7 @@ function GM:OnNPCKilled( ent, attacker, inflictor )
     local class = ent:GetClass()
 
     net.Start( "killfeed_player_killed_npc" )
-        net.WriteEntity( attacker )
+        writePlayer( attacker )
         net.WriteString( inflictor:GetClass() )
         net.WriteString( class )
     net.Broadcast()
@@ -20,7 +26,7 @@ hook.Add( "PlayerDeath", "Horde_PlayerDeath", function( victim, _, attacker )
 
     local attackerName = attacker:IsPlayer() and "suicide" or "#" .. attacker:GetClass()
     net.Start( "killfeed_player_died" )
-        net.WriteEntity( victim )
+        writePlayer( victim )
         net.WriteString( attackerName )
     net.Broadcast()
 end )
