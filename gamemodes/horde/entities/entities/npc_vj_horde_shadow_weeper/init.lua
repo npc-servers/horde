@@ -125,10 +125,16 @@ function ENT:CustomOnInitialize()
 	if self.properties.abyssal_might == true then
 		local id = self:GetCreationID()
 		self.Abyssal_Roar = true
-		timer.Simple(0.5, function() self:Roar() end)
+		timer.Simple(0.5, function()
+			if not IsValid(self) then return end
+			self:Roar()
+		end)
 		timer.Remove("Horde_FlayerRoar" .. id)
 		timer.Create("Horde_FlayerRoar" .. id, 10, 0, function ()
-			if not IsValid(self) then return end
+			if not IsValid(self) then
+				timer.Remove("Horde_FlayerRoar" .. id)
+				return
+			end
 			self:Roar()
 		end)
 	end
