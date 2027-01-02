@@ -69,7 +69,6 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DankRemove()
     self:NextThink( CurTime() + 2 )
-    timer.Simple( 1, function()
         if not self:IsValid() then return end
         self:Remove()
     end )
