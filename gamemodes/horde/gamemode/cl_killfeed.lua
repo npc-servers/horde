@@ -4,13 +4,12 @@ local hud_deathnotice_time = GetConVar( "hud_deathnotice_time" )
 local deaths = {}
 
 local function onPlayerDied()
-    local ply = net.ReadEntity()
-    local plyName = IsValid( ply ) and ply:GetName() or "Unknown"
-    local plyColor = team.GetColor( ply:Team() )
+    local plyName = net.ReadString()
+    local plyColor = team.GetColor( net.ReadUInt( 16 ) )
 
     local npcClassName = net.ReadString()
 
-    chat.AddText( HORDE.color_crimson_dim, "[HORDE] ", ply, color_white, " died to ", Color( 255, 0, 0, 255 ), language.GetPhrase( npcClassName ) )
+    chat.AddText( HORDE.color_crimson_dim, "[HORDE] ", plyColor, plyName, color_white, " died to ", Color( 255, 0, 0, 255 ), language.GetPhrase( npcClassName ) )
 
     table.insert( deaths, {
         left = npcClassName,
@@ -26,9 +25,8 @@ end
 net.Receive( "killfeed_player_died", onPlayerDied )
 
 local function onPlayerKilledNPC()
-    local ply = net.ReadEntity()
-    local plyValid = IsValid( ply )
-    local plyName = plyValid and ply:GetName() or "Unknown"
+    local plyName = net.ReadString()
+    local plyColor = team.GetColor( net.ReadUInt( 16 ) )
 
     local inflictorClass = net.ReadString()
     local npcClassName = "#" .. net.ReadString()
@@ -41,8 +39,6 @@ local function onPlayerKilledNPC()
             return
         end
     end
-
-    local plyColor = team.GetColor( plyValid and ply:Team() or 0 )
 
     table.insert( deaths, {
         left = plyName,
