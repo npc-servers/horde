@@ -40,7 +40,7 @@ function EFFECT:Init(data)
         particle:SetStartAlpha(255)
         particle:SetEndAlpha(0)
         particle:SetStartSize(0)
-        particle:SetEndSize(radius * 1)
+        particle:SetEndSize(radius * 1.25)
         particle:SetAngles(normal:Angle())
     end
 
