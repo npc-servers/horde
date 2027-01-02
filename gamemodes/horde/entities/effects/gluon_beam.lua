@@ -2,7 +2,7 @@ function EFFECT:Init( data )
     self.texcoord = math.Rand( 0, 20 ) / 3
     self.Position = data:GetStart()
     self.WeaponEnt = data:GetEntity()
-    local owner = self.WeaponEnt.Owner
+    local owner = IsValid( self.WeaponEnt ) and self.WeaponEnt.Owner
 	self.has_burner = nil
 	if IsValid( owner ) and owner:Horde_GetGadget() == "gadget_hydrogen_burner" then
 		self.has_burner = true
@@ -17,12 +17,14 @@ function EFFECT:Init( data )
 end
 
 function EFFECT:Think()
-    if IsValid(self.WeaponEnt.Owner) then
-     local owner = self.WeaponEnt.Owner
-        local tr = owner:GetEyeTrace()
-       self.EndPos = tr.HitPos
+    -- The weapon can be removed while the beam is still fading out
+    if IsValid( self.WeaponEnt ) then
+        local owner = self.WeaponEnt.Owner
+        if IsValid( owner ) then
+            self.EndPos = owner:GetEyeTrace().HitPos
+        end
+        self.StartPos = self:GetTracerShootPos( self.Position, self.WeaponEnt, self.Attachment )
     end
-    self.StartPos = self:GetTracerShootPos( self.Position, self.WeaponEnt, self.Attachment )
     self.FlashA = self.FlashA - 2000 * FrameTime()
     if self.FlashA < 0 then
         self.FlashA = 0 end
