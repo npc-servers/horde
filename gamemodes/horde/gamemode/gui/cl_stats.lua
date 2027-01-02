@@ -787,7 +787,8 @@ function PANEL:Init()
             if HORDE.current_wave < HORDE:Horde_GetWaveForPerk(perk_level) then goto cont end
             if not MySelf.Horde_PerkChoices then break end
 
-            local classPerkChoices = MySelf.Horde_PerkChoices[class]
+            -- The server can put us on a class we never picked perks for
+            local classPerkChoices = MySelf.Horde_PerkChoices[class] or {}
             local perkStats = classPerkChoices[perk_level]
             local choice = v.choices[perkStats or 1]
             if not choice then error("Invalid choice in perk level " .. perk_level .. " for " .. class .. "!") return end

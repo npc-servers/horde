@@ -51,15 +51,16 @@ if CLIENT then
             end
         end
 
+        -- No saved choices for this class means the default perks
+        tbl = tbl or {}
+        tbl[class] = tbl[class] or {}
+        MySelf.Horde_PerkChoices = tbl
+
         net.Start("Horde_PerkChoice")
             net.WriteString(class)
             net.WriteUInt(0, 4)
             for perk_level = 1,4 do
-                if not tbl or not tbl[class] then
-                    net.WriteUInt(1, 4)
-                else
-                    net.WriteUInt(tbl[class][perk_level] or 1, 4)
-                end
+                net.WriteUInt(tbl[class][perk_level] or 1, 4)
             end
         net.SendToServer()
     end
