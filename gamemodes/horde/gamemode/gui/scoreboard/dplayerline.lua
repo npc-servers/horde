@@ -56,9 +56,21 @@ function PANEL:Init()
 end
 
 function PANEL:Think()
+	-- Remove the row when the player leaves
+	if not IsValid( self:GetPlayer() ) then
+		self:Remove()
+		return
+	end
+
 	if RealTime() >= self.NextRefresh then
 		self.NextRefresh = RealTime() + self.RefreshTime
 		self:RefreshPlayer()
+	end
+end
+
+function PANEL:OnRemove()
+	if IsValid( self.SubMenu ) then
+		self.SubMenu:Remove()
 	end
 end
 
@@ -300,15 +312,20 @@ function PANEL:GetPlayer()
 end
 
 function PANEL:DoClick()
-	self.m_Player:ShowProfile()
+	local ply = self:GetPlayer()
+	if not IsValid( ply ) then return end
+
+	ply:ShowProfile()
 end
 
 -- submenu with mute, copy steamid, copy name, copy steamid64, copy profile url
 function PANEL:DoRightClick()
+	local ply = self:GetPlayer()
+	if not IsValid( ply ) then return end
+
 	self.SubMenu = DermaMenu()
 	local subMenu = self.SubMenu
 
-	local ply = self:GetPlayer()
 	subMenu:AddOption( "Copy SteamID", function() SetClipboardText( ply:SteamID() ) end )
 	subMenu:AddOption( "Copy SteamID64", function() SetClipboardText( ply:SteamID64() ) end )
 	subMenu:AddOption( "Copy Name", function() SetClipboardText( ply:Name() ) end )

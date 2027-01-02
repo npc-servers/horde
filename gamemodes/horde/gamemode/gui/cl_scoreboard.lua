@@ -248,7 +248,7 @@ function scoreboard:show()
 	function scoreboard:hide()
 		-- This is where you hide the scoreboard, such as with Base:Remove()`
 		for _, panel in pairs( PlayerPanels ) do
-			if panel.SubMenu then
+			if IsValid( panel ) and IsValid( panel.SubMenu ) then
 				panel.SubMenu:Remove()
 			end
 		end
