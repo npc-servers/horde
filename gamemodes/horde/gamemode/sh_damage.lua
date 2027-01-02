@@ -145,6 +145,8 @@ end
 if SERVER then
 function HORDE:CalcResistance(ply, stats, dmgtype, horde_dmgtype)
     local dmg = DamageInfo()
+    dmg:SetAttacker(game.GetWorld())
+    dmg:SetInflictor(game.GetWorld())
     dmg:SetDamageType(dmgtype)
     local bonus = {resistance=0, less=1, evasion=0, block=0}
     hook.Run("Horde_OnPlayerDamageTaken", ply, dmg, bonus, true)
@@ -177,6 +179,8 @@ end
 net.Receive("Horde_GetStats", function (len, ply)
     local stats = {}
     local dmg = DamageInfo()
+    dmg:SetAttacker(game.GetWorld())
+    dmg:SetInflictor(game.GetWorld())
     dmg:SetDamageType(DMG_GENERIC)
     local bonus = {resistance=0, less=1, evasion=0, block=0}
     hook.Run("Horde_OnPlayerDamageTaken", ply, dmg, bonus, true)
