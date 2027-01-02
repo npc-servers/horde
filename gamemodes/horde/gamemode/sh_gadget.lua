@@ -3,6 +3,7 @@ util.AddNetworkString("Horde_Gadget")
 util.AddNetworkString("Horde_GadgetStartCooldown")
 util.AddNetworkString("Horde_GadgetChargesUpdate")
 util.AddNetworkString("Horde_Special_Upgrades")
+util.AddNetworkString("Horde_SyncSpecialUpgrades")
 end
 
 HORDE.gadgets = HORDE.gadgets or {}
@@ -30,6 +31,13 @@ if CLIENT then
         elseif mode == HORDE.NET_PERK_UNSET then
             ply:Horde_UnsetSpecialUpgrade(upgrade)
         end
+    end)
+
+    net.Receive("Horde_SyncSpecialUpgrades", function()
+        local ply = net.ReadEntity()
+        local upgrades = net.ReadTable()
+        if not ply:IsValid() then return end
+        ply.Horde_Special_Upgrades = upgrades
     end)
 end
 
@@ -106,7 +114,7 @@ function plymeta:Horde_SetSpecialUpgrade(upgrade)
 end
 
 function plymeta:Horde_UnsetSpecialUpgrade(upgrade)
-    if self.Horde_Special_Upgrades[upgrade] == nil then return end
+    if not self.Horde_Special_Upgrades or not self.Horde_Special_Upgrades[upgrade] then return end
 
     if SERVER then
         local item = HORDE.items[upgrade]

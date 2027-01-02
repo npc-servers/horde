@@ -565,6 +565,14 @@ function HORDE:PlayerInit(ply)
 
     for _, other_ply in pairs(player.GetAll()) do
         if other_ply == ply then goto cont end
+
+        if other_ply.Horde_Special_Upgrades and next(other_ply.Horde_Special_Upgrades) ~= nil then
+            net.Start("Horde_SyncSpecialUpgrades")
+                net.WriteEntity(other_ply)
+                net.WriteTable(other_ply.Horde_Special_Upgrades)
+            net.Send(ply)
+        end
+
         local subclass = other_ply:Horde_GetCurrentSubclass()
         if not subclass then goto cont end
 
