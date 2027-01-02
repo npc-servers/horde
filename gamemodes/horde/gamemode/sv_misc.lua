@@ -58,11 +58,11 @@ hook.Add("EntityTakeDamage", "ManhackContactDamage", function (target, dmginfo)
 end)
 
 function HORDE:IsPlayerOrMinion(ent)
-    return ent:IsPlayer() or ent:GetNWEntity("HordeOwner"):IsValid()
+    return IsValid(ent) and (ent:IsPlayer() or ent:GetNWEntity("HordeOwner"):IsValid())
 end
 
 function HORDE:IsPlayerMinion(ent)
-    return ent:GetNWEntity("HordeOwner"):IsValid()
+    return IsValid(ent) and ent:GetNWEntity("HordeOwner"):IsValid()
 end
 
 function HORDE:IsEnemy(ent)
