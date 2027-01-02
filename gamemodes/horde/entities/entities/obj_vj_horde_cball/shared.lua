@@ -154,9 +154,7 @@ function ENT:CustomOnPhysicsCollide(data, phys)
 	util.ScreenShake(myPos, 20, 150, 1, 500)
 
     local dmg = DamageInfo()
-    if IsValid( self.Owner ) then
-        dmg:SetAttacker(self.Owner)
-    end
+    dmg:SetAttacker(IsValid(owner) and owner or self)
     dmg:SetInflictor(self)
     dmg:SetDamageType(DMG_GENERIC)
     dmg:SetDamage(15)

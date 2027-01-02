@@ -108,14 +108,16 @@ end
 
 function ENT:CustomOnPhysicsCollide(data, phys)
 	self.Dead = true
+	-- Breen can die while this is still in the air
+	local attacker = IsValid(self.Owner) and self.Owner or self
 	local dmg = DamageInfo()
-	dmg:SetAttacker(self.Owner)
+	dmg:SetAttacker(attacker)
 	dmg:SetInflictor(self)
 	dmg:SetDamageType(DMG_BLAST)
 	dmg:SetDamage(40)
 	util.BlastDamageInfo(dmg, self:GetPos(), 150)
 	dmg = DamageInfo()
-	dmg:SetAttacker(self.Owner)
+	dmg:SetAttacker(attacker)
 	dmg:SetInflictor(self)
 	dmg:SetDamageType(DMG_RADIATION)
 	dmg:SetDamage(40)
