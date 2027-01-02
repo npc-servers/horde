@@ -192,16 +192,19 @@ net.Receive("Horde_DemonicEdgeCharge", function ()
     if SERVER then return end
     local charged = net.ReadBool()
     local self = LocalPlayer()
+    -- This can arrive before we have the blade or after it's gone
+    local wpn = self:GetWeapon("arccw_horde_inferno_blade")
+    if not IsValid(wpn) then return end
     if charged then
-        self:GetWeapon("arccw_horde_inferno_blade"):SetSubMaterial(4, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s_fire")
+        wpn:SetSubMaterial(4, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s_fire")
         self:GetViewModel():SetSubMaterial(0, "")
         self:GetViewModel():SetSubMaterial(1, "")
         self:GetViewModel():SetSubMaterial(2, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s_fire")
         self:GetViewModel():SetSubMaterial(3, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s_fire")
         self.Client_Charged = truew
     else
-        self:GetWeapon("arccw_horde_inferno_blade"):SetSubMaterial(3, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s")
-        self:GetWeapon("arccw_horde_inferno_blade"):SetSubMaterial(4, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s")
+        wpn:SetSubMaterial(3, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s")
+        wpn:SetSubMaterial(4, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_blade_s")
         self:GetViewModel():SetSubMaterial(0, "")
         self:GetViewModel():SetSubMaterial(1, "")
         self:GetViewModel():SetSubMaterial(2, "models/weapons/inferno_blade/mtl_t6_wpn_pulwar_sword_s")
